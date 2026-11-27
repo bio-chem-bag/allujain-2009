@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وراثة مندل وما بعد مندل | اللجين في العلوم الحياتية</title>
+    
+    <!-- استدعاء خطوط Google (Cairo و Amiri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= المتغيرات اللونية والهوية البصرية ================= */
+        :root {
+            --bg-center: #3b0764;
+            --bg-mid: #1e0338;
+            --bg-edge: #0f021e;
+            
+            --gold-bright: #facc15;
+            --orange-bright: #f59e0b;
+            --pink-accent: #ec4899;
+            --cyan-accent: #38bdf8;
+            
+            --glass-bg: rgba(30, 3, 56, 0.62);
+            --glass-border: rgba(250, 204, 21, 0.45);
+            --text-main: #ffffff;
+            --text-muted: #cbd5e1;
+        }
+
+        /* ================= الإعدادات العامة ================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at center, var(--bg-center) 0%, var(--bg-mid) 50%, var(--bg-edge) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= خلفية بيولوجية متجاوبة ================= */
+        .bio-background-layer {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .symbol-column {
+            position: absolute;
+            bottom: -20%;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            font-family: 'Cairo', monospace;
+            font-weight: 900;
+            font-size: 1.15rem;
+            color: rgba(250, 204, 21, 0.08);
+            user-select: none;
+            animation: floatUp linear infinite;
+        }
+
+        .symbol-column:nth-child(even) {
+            color: rgba(56, 189, 248, 0.08);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-135vh); opacity: 0; }
+        }
+
+        /* ================= شريط التنقل العلوي ================= */
+        .top-nav-bar {
+            position: relative;
+            z-index: 10;
+            background: rgba(15, 2, 30, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(250, 204, 21, 0.2);
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid var(--gold-bright);
+            color: var(--gold-bright);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--gold-bright);
+            color: #0f021e;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
+        }
+
+        .nav-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .nav-title span {
+            color: var(--gold-bright);
+        }
+
+        /* ================= الحاوية الرئيسية ================= */
+        .container {
+            position: relative;
+            z-index: 5;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            flex: 1;
+        }
+
+        /* ================= ترويسة الصفحة ================= */
+        .page-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid var(--cyan-accent);
+            color: var(--cyan-accent);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* ================= شبكة الخيارات ================= */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 30px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .card {
+            position: relative;
+            background: rgba(30, 3, 56, 0.72);
+            backdrop-filter: blur(14px);
+            border: 2px solid rgba(250, 204, 21, 0.35);
+            border-radius: 24px;
+            padding: 38px 26px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                        box-shadow 0.35s ease, 
+                        border-color 0.35s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold-bright);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 30px rgba(250, 204, 21, 0.4);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(236, 72, 153, 0.2));
+            border: 1.5px solid rgba(250, 204, 21, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            margin-bottom: 22px;
+            transition: transform 0.35s ease, background 0.35s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1) rotate(-4deg);
+            background: linear-gradient(135deg, var(--gold-bright), var(--orange-bright));
+            color: #0f021e;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .card-desc {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 26px;
+        }
+
+        .card-btn {
+            margin-top: auto;
+            padding: 11px 28px;
+            border-radius: 14px;
+            font-size: 0.96rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(236, 72, 153, 0.2));
+            color: var(--cyan-accent);
+            border: 1.5px solid rgba(56, 189, 248, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-btn {
+            background: linear-gradient(135deg, var(--gold-bright), var(--orange-bright));
+            color: #0f021e;
+            border-color: var(--gold-bright);
+        }
+
+        /* ================= التذييل (Footer) ================= */
+        footer {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 25px 15px;
+            border-top: 1px solid rgba(250, 204, 21, 0.15);
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-top: auto;
+        }
+
+        footer span {
+            color: var(--gold-bright);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية الحروف الرمزية العائمة -->
+    <div class="bio-background-layer" id="symbolsLayer" aria-hidden="true"></div>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="top-nav-bar">
+        <div class="nav-buttons">
+            <a href="unit3.html" class="back-btn"><span>←</span> الوحدة الثالثة</a>
+            <a href="index.html" class="back-btn" style="border-color: rgba(255,255,255,0.3); color: #fff; background: transparent;">الرئيسية</a>
+        </div>
+        <div class="nav-title">الوحدة الثالثة <span>• وراثة مندل وما بعد مندل</span></div>
+    </header>
+
+    <!-- الحاوية الرئيسية -->
+    <main class="container">
+
+        <div class="page-header">
+            <div class="header-badge">🧬 وراثة مندل وما بعد مندل</div>
+            <h1>المصادر والحلول</h1>
+            <p>اختر الدوسية الشاملة للمادة أو انتقل إلى قسم حلول أسئلة الدوسية</p>
+        </div>
+
+        <section class="options-grid">
+            <!-- الدوسية الشاملة (رابط مباشر للملف) -->
+            <a href="https://drive.google.com/file/d/1sKBzXcuKSyzAfM5NZZm6k0nylEjvLqaC/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="card">
+                <div class="card-icon">📚</div>
+                <h3 class="card-title">الدوسية الشاملة</h3>
+                <p class="card-desc">الشرح الكامل لدرس وراثة مندل ودرس ما بعد مندل مع الأمثلة التوضيحية والتدريبات.</p>
+                <span class="card-btn">فتح الدوسية ↗</span>
+            </a>
+
+            <!-- حل أسئلة الدوسية (ينقل لصفحة الحلول) -->
+            <a href="mendel-solutions.html" class="card">
+                <div class="card-icon">✍️</div>
+                <h3 class="card-title">حل أسئلة الدوسية</h3>
+                <p class="card-desc">الإجابات النموذجية والخطوات التفصيلية لحل أسئلة الدوسية لكل درس.</p>
+                <span class="card-btn">استعراض الحلول ←</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer>
+        جميع الحقوق محفوظة &copy; 2026 • دورة <span>اللجين في العلوم الحياتية</span> | إعداد <span>الأستاذ محمد نور الصلاحات</span>
+    </footer>
+
+    <!-- سكربت الخلفية -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const layer = document.getElementById("symbolsLayer");
+            const bioSymbols = ["A", "T", "C", "G", "U", "DNA", "RNA", "ATP", "O₂", "CO₂", "H₂O", "pH", "NADH"];
+            const columnCount = 12;
+
+            for (let i = 0; i < columnCount; i++) {
+                const col = document.createElement("div");
+                col.className = "symbol-column";
+                col.style.left = `${(i * (100 / columnCount)) + 3}%`;
+                
+                const duration = 18 + Math.random() * 12;
+                const delay = -(Math.random() * 20);
+                col.style.animationDuration = `${duration}s`;
+                col.style.animationDelay = `${delay}s`;
+
+                for (let j = 0; j < 8; j++) {
+                    const span = document.createElement("span");
+                    span.textContent = bioSymbols[Math.floor(Math.random() * bioSymbols.length)];
+                    col.appendChild(span);
+                }
+
+                layer.appendChild(col);
+            }
+        });
+    </script>
+</body>
+</html>

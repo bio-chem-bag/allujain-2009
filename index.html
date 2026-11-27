@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة اللجين والإبداع التعليمية | جيل 2009</title>
+    
+    <!-- خطوط Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-center: #3b0764;
+            --bg-mid: #1e0338;
+            --bg-edge: #0f021e;
+            --gold-bright: #facc15;
+            --orange-bright: #f59e0b;
+            --pink-accent: #ec4899;
+            --cyan-accent: #38bdf8;
+            --glass-bg: rgba(30, 3, 56, 0.75);
+            --glass-border: rgba(250, 204, 21, 0.4);
+            --text-main: #ffffff;
+            --text-muted: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at center, var(--bg-center) 0%, var(--bg-mid) 50%, var(--bg-edge) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ================= خلفية الحروف والرموز الحيوية العائمة ================= */
+        .symbols-background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .symbol-column {
+            position: absolute;
+            bottom: -20%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: rgba(250, 204, 21, 0.07);
+            user-select: none;
+            animation: floatUp linear infinite;
+        }
+
+        .symbol-column:nth-child(even) {
+            color: rgba(56, 189, 248, 0.07);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-130vh); opacity: 0; }
+        }
+
+        /* ================= شريط التنبيهات الحي العلوي ================= */
+        .live-ticker {
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(90deg, var(--pink-accent), var(--orange-bright), var(--gold-bright), var(--cyan-accent));
+            background-size: 200% 200%;
+            animation: gradientFlow 7s ease infinite;
+            color: #0f021e;
+            font-weight: 900;
+            padding: 10px 0;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .ticker-text {
+            display: inline-block;
+            white-space: nowrap;
+            padding-right: 100%;
+            animation: tickerMove 24s linear infinite;
+            font-size: 0.95rem;
+        }
+
+        @keyframes tickerMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* ================= الحاوية الرئيسية ================= */
+        .container {
+            position: relative;
+            z-index: 5;
+            max-width: 1100px;
+            width: 100%;
+            margin: auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+
+        /* الترحيب البارز */
+        .portal-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .portal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(250, 204, 21, 0.15);
+            border: 1.5px solid var(--gold-bright);
+            color: var(--gold-bright);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.2);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(to left, #ffffff, #facc15, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+        }
+
+        /* شبكة البطاقات الكبيرة والواضحة */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 2px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 40px 25px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: var(--gold-bright);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 35px rgba(250, 204, 21, 0.35);
+        }
+
+        .card-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3.5px solid var(--gold-bright);
+            overflow: hidden;
+            margin-bottom: 22px;
+            background: var(--bg-edge);
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.3);
+        }
+
+        .card-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .card .teacher-tag {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--cyan-accent);
+            margin-bottom: 22px;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 6px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .card-btn {
+            margin-top: auto;
+            padding: 12px 35px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            background: rgba(250, 204, 21, 0.15);
+            color: var(--gold-bright);
+            border: 1.5px solid var(--gold-bright);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-btn {
+            background: linear-gradient(135deg, var(--gold-bright), var(--orange-bright));
+            color: #0f021e;
+            box-shadow: 0 5px 20px rgba(250, 204, 21, 0.4);
+        }
+
+        /* التذييل */
+        footer {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(250, 204, 21, 0.15);
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        footer span {
+            color: var(--gold-bright);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .container { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية الرموز الحيوية المتحركة -->
+    <div class="symbols-background" id="symbolsLayer" aria-hidden="true"></div>
+
+    <!-- شريط التنبيهات المتحرك في الأعلى -->
+    <div class="live-ticker">
+        <div class="ticker-text">
+            🚀 أهلاً بكم طلاب جيل 2009 في منصة التميز والإبداع &nbsp;✦&nbsp; اختر الحقيبة المطلوبة للانتقال الفوري للمحتوى والدوسيات &nbsp;✦&nbsp; مع نخبة المعلمين الأكفاء!
+        </div>
+    </div>
+
+    <!-- الحاوية الرئيسية -->
+    <main class="container">
+        
+        <div class="portal-header">
+            <div class="portal-badge">
+                <span>🌟</span>
+                <span>بوابة طلاب جيل 2009</span>
+            </div>
+            <h1>اختر الحقيبة التعليمية</h1>
+            <p>انطلق نحو التفوق الدراسي واسترشد بأقوى الشروحات والأسئلة الوزارية</p>
+        </div>
+
+        <!-- البطاقات الرئيسية -->
+        <div class="cards-grid">
+            
+            <!-- حقيبة اللجين (الأحياء) -->
+            <a href="biology.html" class="card">
+                <div class="card-avatar">
+                    <img src="teacher-bio.jpg" alt="أ. محمد نور الصلاحات" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;color:#facc15;font-size:2.5rem;\'>🧬</div>';">
+                </div>
+                <h3>حقيبة اللجين</h3>
+                <div class="teacher-tag">أ. محمد نور الصلاحات (أحياء)</div>
+                <span class="card-btn">دخول حقيبة الأحياء ←</span>
+            </a>
+
+            <!-- حقيبة الإبداع (الكيمياء) -->
+            <a href="chemistry.html" class="card">
+                <div class="card-avatar" style="border-color: #38bdf8;">
+                    <img src="teacher-chem.jpg" alt="أ. عبدالرحمن أبو ريش" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;color:#38bdf8;font-size:2.5rem;\'>⚗️</div>';">
+                </div>
+                <h3>حقيبة الإبداع</h3>
+                <div class="teacher-tag" style="color: #38bdf8; border-color: rgba(56,189,248,0.3); background: rgba(56,189,248,0.1);">أ. عبدالرحمن أبو ريش (كيمياء)</div>
+                <span class="card-btn" style="border-color: #38bdf8; color: #38bdf8;">دخول حقيبة الكيمياء ←</span>
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        جميع الحقوق محفوظة &copy; 2026 • منصة <span>اللجين والإبداع التعليمية</span>
+    </footer>
+
+    <!-- سكربت توليد الرموز العائمة في الخلفية -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const layer = document.getElementById("symbolsLayer");
+            const symbols = ["DNA", "ATP", "H₂O", "NaCl", "CO₂", "A", "T", "C", "G", "pH", "⚗️", "🧬"];
+            const cols = 12;
+
+            for (let i = 0; i < cols; i++) {
+                const col = document.createElement("div");
+                col.className = "symbol-column";
+                col.style.left = `${(i * (100 / cols)) + 4}%`;
+                
+                const duration = 16 + Math.random() * 12;
+                const delay = -(Math.random() * 20);
+                col.style.animationDuration = `${duration}s`;
+                col.style.animationDelay = `${delay}s`;
+
+                for (let j = 0; j < 7; j++) {
+                    const span = document.createElement("span");
+                    span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    col.appendChild(span);
+                }
+                layer.appendChild(col);
+            }
+        });
+    </script>
+</body>
+</html>

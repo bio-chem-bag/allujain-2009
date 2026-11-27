@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوراق عمل الوحدة الرابعة | حقيبة الإبداع للكيمياء</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-center: #06325c;
+            --bg-mid: #031a33;
+            --bg-edge: #010c1a;
+            --cyan-bright: #38bdf8;
+            --teal-bright: #2dd4bf;
+            --glass-bg: rgba(3, 26, 51, 0.75);
+            --glass-border: rgba(56, 189, 248, 0.45);
+            --text-main: #ffffff;
+            --text-muted: #cbd5e1;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at center, var(--bg-center) 0%, var(--bg-mid) 55%, var(--bg-edge) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .chem-background-layer {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .symbol-column {
+            position: absolute;
+            bottom: -20%;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            font-weight: 900;
+            font-size: 1.15rem;
+            color: rgba(56, 189, 248, 0.08);
+            user-select: none;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-135vh); opacity: 0; }
+        }
+        .live-ticker-wrapper {
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(90deg, #0284c7, #38bdf8, #2dd4bf, #38bdf8);
+            background-size: 200% 200%;
+            animation: gradientFlow 8s ease infinite;
+            color: #010c1a;
+            font-weight: 900;
+            padding: 9px 0;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .ticker-content {
+            display: inline-block;
+            white-space: nowrap;
+            padding-right: 100%;
+            animation: tickerMove 26s linear infinite;
+            font-size: 0.95rem;
+        }
+        @keyframes tickerMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+        .container {
+            position: relative;
+            z-index: 5;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .top-nav {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 25px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: var(--cyan-bright);
+            padding: 7px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            background: var(--cyan-bright);
+            color: #010c1a;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1.5px solid var(--cyan-bright);
+            color: var(--cyan-bright);
+            padding: 7px 22px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            width: 100%;
+            max-width: 900px;
+        }
+        .lesson-card {
+            background: rgba(1, 12, 26, 0.78);
+            backdrop-filter: blur(14px);
+            border: 2px dashed rgba(148, 163, 184, 0.35);
+            border-radius: 24px;
+            padding: 30px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.8;
+            cursor: not-allowed;
+            pointer-events: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+        .lesson-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: rgba(148, 163, 184, 0.1);
+            border: 2px solid rgba(148, 163, 184, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+            color: #94a3b8;
+        }
+        .lesson-card h3 {
+            font-size: 1.35rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: #94a3b8;
+        }
+        .lesson-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .locked-badge {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 22px;
+            border-radius: 50px;
+            border: 2px dotted var(--cyan-bright);
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--cyan-bright);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(56, 189, 248, 0.15);
+            margin-top: auto;
+            width: 100%;
+        }
+        footer span {
+            color: var(--cyan-bright);
+            font-weight: 700;
+        }
+        @media (max-width: 768px) {
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chem-background-layer" id="symbolsLayer" aria-hidden="true"></div>
+    <div class="live-ticker-wrapper">
+        <div class="ticker-content">
+            ⚗️ أوراق عمل الوحدة الرابعة &nbsp;✦&nbsp; الدروس الأربعة ستتوفر قريباً!
+        </div>
+    </div>
+    <main class="container">
+        <div class="top-nav">
+            <a href="chem-unit4.html" class="back-btn">← العودة للوحدة الرابعة</a>
+        </div>
+        <div class="page-header">
+            <div class="page-badge">📝 أوراق العمل والامتحانات</div>
+            <h1>دروس الوحدة الرابعة</h1>
+            <p>جميع أوراق العمل والاختبارات الخاصة بالدروس الأربعة قيد الإعداد</p>
+        </div>
+        <div class="lessons-grid">
+            <!-- الدرس الأول -->
+            <div class="lesson-card">
+                <div class="lesson-icon">01</div>
+                <h3>الدرس الأول</h3>
+                <p>ورقة العمل الخاصة بالدرس الأول واملخصاته.</p>
+                <span class="locked-badge">🔒 ستتوفر لاحقاً ⏳</span>
+            </div>
+            <!-- الدرس الثاني -->
+            <div class="lesson-card">
+                <div class="lesson-icon">02</div>
+                <h3>الدرس الثاني</h3>
+                <p>ورقة العمل الخاصة بالدرس الثاني واختباراته.</p>
+                <span class="locked-badge">🔒 ستتوفر لاحقاً ⏳</span>
+            </div>
+            <!-- الدرس الثالث -->
+            <div class="lesson-card">
+                <div class="lesson-icon">03</div>
+                <h3>الدرس الثالث</h3>
+                <p>ورقة العمل الخاصة بالدرس الثالث وتدريباته.</p>
+                <span class="locked-badge">🔒 ستتوفر لاحقاً ⏳</span>
+            </div>
+            <!-- الدرس الرابع -->
+            <div class="lesson-card">
+                <div class="lesson-icon">04</div>
+                <h3>الدرس الرابع</h3>
+                <p>ورقة العمل الختامية للدرس الرابع والوحدة.</p>
+                <span class="locked-badge">🔒 ستتوفر لاحقاً ⏳</span>
+            </div>
+        </div>
+    </main>
+    <footer>
+        جميع الحقوق محفوظة &copy; 2026 • حقيبة <span>الإبداع للكيمياء</span>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const layer = document.getElementById("symbolsLayer");
+            const symbols = ["H₂O", "NaCl", "CO₂", "pH", "⚗️", "⚛️", "HCl", "NaOH"];
+            for (let i = 0; i < 12; i++) {
+                const col = document.createElement("div");
+                col.className = "symbol-column";
+                col.style.left = `${(i * 8) + 4}%`;
+                col.style.animationDuration = `${16 + Math.random() * 10}s`;
+                col.style.animationDelay = `-${Math.random() * 15}s`;
+                for (let j = 0; j < 6; j++) {
+                    const span = document.createElement("span");
+                    span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    col.appendChild(span);
+                }
+                layer.appendChild(col);
+            }
+        });
+    </script>
+</body>
+</html>
