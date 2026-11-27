@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اللجين في العلوم الحياتية | أ. محمد نور الصلاحات</title>
+    
+    <!-- استدعاء خطوط Google (Cairo و Amiri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= المتغيرات اللونية والهوية البصرية ================= */
+        :root {
+            --bg-center: #3b0764;
+            --bg-mid: #1e0338;
+            --bg-edge: #0f021e;
+            
+            --gold-bright: #facc15;
+            --orange-bright: #f59e0b;
+            --pink-accent: #ec4899;
+            --cyan-accent: #38bdf8;
+            
+            --glass-bg: rgba(30, 3, 56, 0.62);
+            --glass-border: rgba(250, 204, 21, 0.45);
+            --text-main: #ffffff;
+            --text-muted: #cbd5e1;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at center, var(--bg-center) 0%, var(--bg-mid) 50%, var(--bg-edge) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bio-background-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+        .dna-helix-svg { position: absolute; top: 8%; left: 3%; width: 170px; height: 520px; opacity: 0.14; animation: dnaFloat 9s ease-in-out infinite alternate; }
+        .cell-structure-svg { position: absolute; bottom: 6%; right: 2%; width: 260px; height: 260px; opacity: 0.13; animation: cellRotate 35s linear infinite; }
+        
+        @keyframes dnaFloat { 0% { transform: translateY(0px) rotate(-2deg); } 100% { transform: translateY(-28px) rotate(3deg); } }
+        @keyframes cellRotate { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.06); } 100% { transform: rotate(360deg) scale(1); } }
+
+        .symbol-column {
+            position: absolute; bottom: -20%; display: flex; flex-direction: column; gap: 28px;
+            font-family: 'Cairo', monospace; font-weight: 900; font-size: 1.15rem; color: rgba(250, 204, 21, 0.08);
+            user-select: none; animation: floatUp linear infinite;
+        }
+        @keyframes floatUp { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-135vh); opacity: 0; } }
+
+        .live-ticker-wrapper {
+            position: relative; z-index: 10;
+            background: linear-gradient(90deg, var(--pink-accent), var(--orange-bright), var(--gold-bright), var(--cyan-accent));
+            background-size: 200% 200%; animation: gradientFlow 8s ease infinite; color: #0f021e; font-weight: 900; padding: 10px 0; overflow: hidden;
+        }
+        @keyframes gradientFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .ticker-content { display: inline-block; white-space: nowrap; padding-right: 100%; animation: tickerMove 25s linear infinite; font-size: 0.96rem; }
+        @keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(100%); } }
+
+        .container { position: relative; z-index: 5; max-width: 1100px; width: 100%; margin: 0 auto; padding: 30px 20px 60px; flex: 1; }
+        .top-nav { width: 100%; display: flex; justify-content: flex-start; margin-bottom: 22px; }
+        .back-portal-btn {
+            display: inline-flex; align-items: center; gap: 8px; background: rgba(250, 204, 21, 0.14);
+            border: 1.5px solid rgba(250, 204, 21, 0.45); color: var(--gold-bright); padding: 7px 22px; border-radius: 50px; text-decoration: none; font-weight: 700;
+        }
+        .hero-card {
+            background: var(--glass-bg); backdrop-filter: blur(16px); border: 2px solid var(--glass-border);
+            border-radius: 28px; padding: 40px 35px; margin-bottom: 50px; display: flex; align-items: center; justify-content: space-between; gap: 35px; flex-wrap: wrap;
+        }
+        .hero-info { flex: 1; min-width: 280px; }
+        .course-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(250, 204, 21, 0.16); border: 1.5px solid var(--gold-bright); color: var(--gold-bright); padding: 7px 20px; border-radius: 50px; font-weight: 900; margin-bottom: 16px; }
+        .hero-title { font-size: 2.55rem; font-weight: 900; line-height: 1.25; margin-bottom: 10px; background: linear-gradient(to left, #ffffff, #facc15, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { font-size: 1.15rem; font-weight: 700; color: var(--cyan-accent); margin-bottom: 18px; }
+        .teacher-pill { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, var(--gold-bright), var(--orange-bright)); color: #0f021e; font-weight: 900; padding: 10px 26px; border-radius: 14px; margin-bottom: 22px; }
+        .inspirational-quote { font-family: 'Amiri', serif; font-size: 1.45rem; line-height: 1.85; border-right: 4px solid var(--cyan-accent); background: rgba(56, 189, 248, 0.08); padding: 14px 20px; border-radius: 0 14px 14px 0; }
+
+        .avatar-wrapper { position: relative; width: 225px; height: 225px; display: flex; align-items: center; justify-content: center; margin: 0 auto; flex-shrink: 0; }
+        .avatar-glow-ring { position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(from 0deg, var(--gold-bright), var(--pink-accent), var(--cyan-accent), var(--orange-bright), var(--gold-bright)); animation: glowSpin 5s linear infinite; filter: blur(2px); }
+        @keyframes glowSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .avatar-inner { position: relative; width: 211px; height: 211px; border-radius: 50%; background: var(--bg-edge); border: 4px solid var(--bg-mid); overflow: hidden; display: flex; align-items: center; justify-content: center; z-index: 2; }
+        .avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+        .section-header { text-align: center; margin-bottom: 35px; }
+        .section-header h2 { font-size: 1.85rem; font-weight: 900; color: var(--gold-bright); position: relative; padding-bottom: 12px; display: inline-block; }
+        
+        .semesters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; max-width: 900px; margin: 0 auto; }
+        .card { background: rgba(30, 3, 56, 0.72); backdrop-filter: blur(14px); border: 2px solid rgba(250, 204, 21, 0.35); border-radius: 26px; padding: 38px 28px; text-decoration: none; color: var(--text-main); display: flex; flex-direction: column; align-items: center; text-align: center; transition: 0.35s; }
+        .card:hover { transform: translateY(-10px); border-color: var(--gold-bright); box-shadow: 0 18px 40px rgba(0,0,0,0.5); }
+        .card-icon { width: 82px; height: 82px; border-radius: 22px; background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(236, 72, 153, 0.2)); border: 1.5px solid rgba(250, 204, 21, 0.45); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin-bottom: 22px; }
+        .card-title { font-size: 1.55rem; font-weight: 900; margin-bottom: 12px; }
+        .card-desc { font-size: 0.98rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 26px; }
+        .card-btn { margin-top: auto; padding: 11px 30px; border-radius: 14px; font-weight: 900; background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(236, 72, 153, 0.2)); color: var(--cyan-accent); border: 1.5px solid rgba(56, 189, 248, 0.5); }
+        .card.locked { background: rgba(15, 2, 30, 0.78); border: 2px dashed rgba(148, 163, 184, 0.35); cursor: not-allowed; opacity: 0.78; }
+        .locked-badge { margin-top: auto; padding: 9px 24px; border-radius: 50px; border: 2px dotted var(--orange-bright); background: rgba(245, 158, 11, 0.12); color: var(--orange-bright); font-weight: 700; }
+        footer { text-align: center; padding: 25px; border-top: 1px solid rgba(250, 204, 21, 0.15); color: var(--text-muted); margin-top: auto; }
+        footer span { color: var(--gold-bright); font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <div class="bio-background-layer" id="symbolsLayer"></div>
+
+    <div class="live-ticker-wrapper">
+        <div class="ticker-content">
+            🧬 أهلاً بكم في دورة «اللجين في العلوم الحياتية» بإشراف الأستاذ محمد نور الصلاحات &nbsp;✦&nbsp; جميع ملفات ودوسيات ووزاريات الفصل الدراسي الأول جاهزة الآن &nbsp;✦&nbsp; مع تمنياتنا لكم بالتفوق والتميز!
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="top-nav">
+            <a href="index.html" class="back-portal-btn">← العودة للرئيسية العامة للمنصة</a>
+        </div>
+
+        <section class="hero-card">
+            <div class="hero-info">
+                <div class="course-badge"><span>🧬</span><span>دورة اللُّجَين في العلوم الحياتية</span></div>
+                <h1 class="hero-title">الحقيبة التعليمية التفاعلية الشاملة</h1>
+                <p class="hero-subtitle">المرجع المتكامل للدروس، الدوسيات، والأسئلة الوزارية</p>
+                <div class="teacher-pill"><span>👨‍🏫</span><span>الأستاذ محمد نور الصلاحات</span></div>
+                <blockquote class="inspirational-quote">«في كل خليةٍ حيةٍ آيةٌ من الإتقان، ومع كل خطوةٍ في العلم تقترب خطوةً من صناعة مستقبلك.»</blockquote>
+            </div>
+            <div class="avatar-wrapper">
+                <div class="avatar-glow-ring"></div>
+                <div class="avatar-inner">
+                    <img src="teacher.jpg" alt="الأستاذ محمد نور الصلاحات" onerror="this.style.display='none'; this.parentElement.innerHTML='🧬<br>أ. محمد نور الصلاحات';">
+                </div>
+            </div>
+        </section>
+
+        <div class="section-header"><h2>اختر الفصل الدراسي</h2></div>
+
+        <section class="semesters-grid">
+            <a href="term1.html" class="card">
+                <div class="card-icon">🔬</div>
+                <h3 class="card-title">الفصل الدراسي الأول</h3>
+                <p class="card-desc">يشمل الوحدات الدراسية، الدروس المشروحة، الدوسيات الشاملة، والأسئلة الوزارية وإجاباتها.</p>
+                <span class="card-btn">دخول الفصل الأول ←</span>
+            </a>
+            <div class="card locked">
+                <div class="card-icon">🧬</div>
+                <h3 class="card-title">الفصل الدراسي الثاني</h3>
+                <p class="card-desc">سيتم تفعيل محتوى الفصل الدراسي الثاني فور البدء به وتجهيز دوسياته وملفاته.</p>
+                <span class="locked-badge">🔒 يتوفر قريباً ⏳</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>جميع الحقوق محفوظة &copy; 2026 • دورة <span>اللجين في العلوم الحياتية</span> | إعداد <span>الأستاذ محمد نور الصلاحات</span></footer>
+
+    <!-- شات AI لجين -->
+    <div id="ai-chat-widget" style="position: fixed; bottom: 25px; left: 25px; z-index: 9999; font-family: 'Cairo', sans-serif;">
+        <button id="ai-toggle-btn" onclick="toggleChat()" style="background: linear-gradient(135deg, #facc15, #f59e0b); color: #0f021e; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4); display: flex; align-items: center; gap: 10px; font-weight: 900;">
+            <span style="font-size: 1.4rem;">🧬</span> AI لجين
+        </button>
+
+        <div id="ai-chat-box" style="display: none; position: absolute; bottom: 75px; left: 0; width: 370px; height: 530px; background: rgba(30, 3, 56, 0.96); backdrop-filter: blur(16px); border: 2px solid rgba(250, 204, 21, 0.45); border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); flex-direction: column; overflow: hidden;">
+            <div style="background: rgba(250, 204, 21, 0.2); padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(250, 204, 21, 0.3);">
+                <span style="color: #fff; font-weight: 900;">🧬 مساعد الأحياء - AI لجين</span>
+                <button onclick="toggleChat()" style="background: none; border: none; color: #facc15; font-size: 1.2rem; cursor: pointer;">✕</button>
+            </div>
+            
+            <div id="ai-messages" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; color: #fff;">
+                <div style="background: rgba(250, 204, 21, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(250, 204, 21, 0.3);">
+                    أهلاً بك! أنا AI لجين، مساعدك الذكي في مادة الأحياء. كيف أساعدك اليوم؟
+                </div>
+            </div>
+            
+            <div id="image-preview-container" style="display: none; padding: 8px 15px; background: rgba(15, 2, 30, 0.9); align-items: center; gap: 10px; border-top: 1px solid rgba(250, 204, 21, 0.2);">
+                <img id="img-preview" src="" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid #facc15;">
+                <span style="font-size: 0.8rem; color: #facc15; flex: 1;">تم إرفاق الصورة بنجاح</span>
+                <button onclick="removeImage()" style="background: none; border: none; color: #ef4444; cursor: pointer; font-weight: bold;">حذف</button>
+            </div>
+
+            <div style="padding: 12px; background: rgba(15, 2, 30, 0.85); border-top: 1px solid rgba(250, 204, 21, 0.3); display: flex; gap: 6px; align-items: center;">
+                <label style="cursor: pointer; background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.3); padding: 8px 9px; border-radius: 10px;">
+                    📁 <input type="file" id="ai-file-input" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                </label>
+                <label style="cursor: pointer; background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.3); padding: 8px 9px; border-radius: 10px;">
+                    📷 <input type="file" id="ai-camera-input" accept="image/*" capture="environment" style="display: none;" onchange="handleImageUpload(event)">
+                </label>
+                
+                <input type="text" id="ai-input" placeholder="اكتب سؤالك أو ارفق صورة..." onkeypress="handleKeyPress(event)" style="flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(250, 204, 21, 0.3); padding: 10px 12px; border-radius: 10px; color: #fff; outline: none;">
+                <button onclick="sendMessage('biology')" style="background: #facc15; color: #0f021e; border: none; padding: 0 14px; border-radius: 10px; font-weight: 900; cursor: pointer; height: 41px;">إرسال</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let attachedImageBase64 = null;
+
+        function toggleChat() {
+            const box = document.getElementById('ai-chat-box');
+            box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleKeyPress(e) { if (e.key === 'Enter') sendMessage('biology'); }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                attachedImageBase64 = e.target.result;
+                document.getElementById('img-preview').src = attachedImageBase64;
+                document.getElementById('image-preview-container').style.display = 'flex';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage() {
+            attachedImageBase64 = null;
+            document.getElementById('image-preview-container').style.display = 'none';
+            document.getElementById('ai-file-input').value = '';
+            document.getElementById('ai-camera-input').value = '';
+        }
+
+        async function sendMessage(courseType) {
+            const input = document.getElementById('ai-input');
+            const messages = document.getElementById('ai-messages');
+            const text = input.value.trim();
+            if (!text && !attachedImageBase64) return;
+
+            let htmlContent = text ? `<div>${text}</div>` : '';
+            if (attachedImageBase64) {
+                htmlContent += `<img src="${attachedImageBase64}" style="max-width: 100%; border-radius: 8px; margin-top: 5px;">`;
+            }
+
+            messages.innerHTML += `<div style="background: rgba(250, 204, 21, 0.3); padding: 10px 14px; border-radius: 12px; max-width: 85%; align-self: flex-end;">${htmlContent}</div>`;
+            
+            const currentImage = attachedImageBase64;
+            input.value = '';
+            removeImage();
+            messages.scrollTop = messages.scrollHeight;
+
+            const loadingId = 'loading-' + Date.now();
+            messages.innerHTML += `<div id="${loadingId}" style="background: rgba(250, 204, 21, 0.1); padding: 10px 14px; border-radius: 12px; max-width: 85%; color: #cbd5e1;">جاري التفكير والإجابة... ⏳</div>`;
+            messages.scrollTop = messages.scrollHeight;
+
+            try {
+                // الاتصال المباشر بـ Google Gemini
+                const apiKey = "ضع_مفتاح_Gemini_هنا"; // <--- الصق مفتاحك هنا بين الإشارات
+                const systemPrompt = "أنت 'AI لجين'، أستاذ وخبير مادة الأحياء للثانوية العامة (جيل 2009). قدم إجابات علمية دقيقة ومبسطة وخالية تماماً من أي أخطاء.";
+
+                let parts = [{ text: systemPrompt + "\n\nسؤال الطالب: " + (text || "اشرح هذه الصورة") }];
+                if (currentImage) {
+                    const matches = currentImage.match(/^data:(.+);base64,(.+)$/);
+                    if (matches) {
+                        parts.push({ inlineData: { mimeType: matches[1], data: matches[2] } });
+                    }
+                }
+
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ role: 'user', parts: parts }] })
+                });
+
+                const data = await res.json();
+                document.getElementById(loadingId).remove();
+                
+                if (data.candidates && data.candidates[0].content) {
+                    const reply = data.candidates[0].content.parts[0].text;
+                    messages.innerHTML += `<div style="background: rgba(250, 204, 21, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(250, 204, 21, 0.3);">${reply}</div>`;
+                } else {
+                    messages.innerHTML += `<div style="background: rgba(239, 68, 68, 0.2); padding: 10px 14px; border-radius: 12px; max-width: 85%;">عذراً، لم أتمكن من جلب الرد.</div>`;
+                }
+            } catch (err) {
+                document.getElementById(loadingId).remove();
+                messages.innerHTML += `<div style="background: rgba(239, 68, 68, 0.2); padding: 10px 14px; border-radius: 12px; max-width: 85%;">تعذر الاتصال بالخادم.</div>`;
+            }
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
+</body>
+</html>
