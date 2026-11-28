@@ -735,20 +735,25 @@
 
             try {
                 const apiKey = "AQ.Ab8RN6J_ul_rZbqYQg7Xd5gMb0-rivWpOZ0sCkU26GWn7Et36Q";
-                const systemPrompt = "أنت 'AI لجين'، أستاذ وخبير مادة الأحياء للثانوية العامة (جيل 2009). قدم إجابات علمية دقيقة ومبسطة ومعتمدة على كتاب المادة.";
+                const systemPrompt = "أنت 'AI لجين'، أستاذ وخبير مادة الأحياء للثانوية العامة الأردنية (جيل 2009). قدم إجابات علمية دقيقة ومبسطة ومعتمدة على كتاب المادة.";
 
-                let parts = [{ text: systemPrompt + "\n\nسؤال الطالب: " + (text || "اشرح هذه الصورة") }];
+                let partsList = [{ text: systemPrompt + "\n\nسؤال الطالب: " + (text || "اشرح هذه الصورة") }];
                 if (currentImage) {
                     const matches = currentImage.match(/^data:(.+);base64,(.+)$/);
                     if (matches) {
-                        parts.push({ inlineData: { mimeType: matches[1], data: matches[2] } });
+                        partsList.push({
+                            inline_data: {
+                                mime_type: matches[1],
+                                data: matches[2]
+                            }
+                        });
                     }
                 }
 
                 const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ role: 'user', parts: parts }] })
+                    body: JSON.stringify({ contents: [{ role: 'user', parts: partsList }] })
                 });
 
                 const data = await res.json();
@@ -757,6 +762,8 @@
                 if (data.candidates && data.candidates[0].content && data.candidates[0].content.parts) {
                     const reply = data.candidates[0].content.parts[0].text;
                     messages.innerHTML += `<div style="background: rgba(250, 204, 21, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(250, 204, 21, 0.3);">${reply}</div>`;
+                } else if (data.error) {
+                    messages.innerHTML += `<div style="background: rgba(239, 68, 68, 0.2); padding: 10px 14px; border-radius: 12px; max-width: 85%;">خطأ: ${data.error.message}</div>`;
                 } else {
                     messages.innerHTML += `<div style="background: rgba(239, 68, 68, 0.2); padding: 10px 14px; border-radius: 12px; max-width: 85%;">عذراً، لم أتمكن من جلب الرد.</div>`;
                 }
