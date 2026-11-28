@@ -1,34 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>اللجين في العلوم الحياتية | أ. محمد نور الصلاحات</title>
-    
-    <!-- استدعاء خطوط Google (Cairo و Amiri) -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 
     <style>
-        /* ================= المتغيرات اللونية والهوية البصرية ================= */
         :root {
             --bg-center: #3b0764;
             --bg-mid: #1e0338;
             --bg-edge: #0f021e;
-            
             --gold-bright: #facc15;
             --orange-bright: #f59e0b;
             --pink-accent: #ec4899;
             --cyan-accent: #38bdf8;
-            
             --glass-bg: rgba(30, 3, 56, 0.62);
             --glass-border: rgba(250, 204, 21, 0.45);
             --text-main: #ffffff;
             --text-muted: #cbd5e1;
         }
 
-        /* ================= الإعدادات العامة ================= */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -47,7 +43,6 @@
             flex-direction: column;
         }
 
-        /* ================= طبقة الخلفية البيولوجية الحية (SVG + رموز عائمة) ================= */
         .bio-background-layer {
             position: fixed;
             inset: 0;
@@ -56,7 +51,6 @@
             z-index: 0;
         }
 
-        /* شريط DNA الجانبي المتحرك */
         .dna-helix-svg {
             position: absolute;
             top: 8%;
@@ -68,7 +62,6 @@
             filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.3));
         }
 
-        /* خلية حية وجزيئات في الزاوية المقابلة */
         .cell-structure-svg {
             position: absolute;
             bottom: 6%;
@@ -80,7 +73,6 @@
             filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.3));
         }
 
-        /* بنية كيميائية / حلقة سداسية علوية */
         .molecule-svg {
             position: absolute;
             top: 12%;
@@ -102,7 +94,6 @@
             100% { transform: rotate(360deg) scale(1); }
         }
 
-        /* أعمدة الحروف والرموز العلمية العائمة */
         .symbol-column {
             position: absolute;
             bottom: -20%;
@@ -128,7 +119,6 @@
             100% { transform: translateY(-135vh); opacity: 0; }
         }
 
-        /* ================= شريط التنبيهات الحي (Live Ticker) ================= */
         .live-ticker-wrapper {
             position: relative;
             z-index: 10;
@@ -165,7 +155,6 @@
             100% { transform: translateX(100%); }
         }
 
-        /* ================= الحاوية الرئيسية ================= */
         .container {
             position: relative;
             z-index: 5;
@@ -176,7 +165,6 @@
             flex: 1;
         }
 
-        /* ================= شريط التنقل العلوي ================= */
         .top-nav {
             width: 100%;
             display: flex;
@@ -205,7 +193,6 @@
             box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
         }
 
-        /* ================= صندوق الترحيب ================= */
         .hero-card {
             background: var(--glass-bg);
             backdrop-filter: blur(16px);
@@ -284,7 +271,6 @@
             border-radius: 0 14px 14px 0;
         }
 
-        /* ================= دائرة الصورة ================= */
         .avatar-wrapper {
             position: relative;
             width: 225px;
@@ -300,14 +286,7 @@
             position: absolute;
             inset: -6px;
             border-radius: 50%;
-            background: conic-gradient(
-                from 0deg,
-                var(--gold-bright),
-                var(--pink-accent),
-                var(--cyan-accent),
-                var(--orange-bright),
-                var(--gold-bright)
-            );
+            background: conic-gradient(from 0deg, var(--gold-bright), var(--pink-accent), var(--cyan-accent), var(--orange-bright), var(--gold-bright));
             animation: glowSpin 5s linear infinite;
             filter: blur(2px);
             box-shadow: 0 0 34px rgba(236, 72, 153, 0.45);
@@ -339,7 +318,6 @@
             object-position: center top;
         }
 
-        /* ================= عنوان القسم ================= */
         .section-header {
             text-align: center;
             margin-bottom: 35px;
@@ -365,7 +343,6 @@
             background: linear-gradient(90deg, transparent, var(--gold-bright), var(--pink-accent), transparent);
         }
 
-        /* ================= شبكة البطاقات ================= */
         .semesters-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -387,9 +364,7 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
-                        box-shadow 0.35s ease, 
-                        border-color 0.35s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
             overflow: hidden;
         }
 
@@ -506,29 +481,47 @@
                 text-align: center;
                 padding: 32px 22px;
             }
+
             .hero-title {
                 font-size: 1.95rem;
             }
+
             .inspirational-quote {
                 border-right: none;
                 border-top: 3px solid var(--cyan-accent);
                 border-radius: 14px;
                 font-size: 1.28rem;
             }
+
             .avatar-wrapper {
                 width: 185px;
                 height: 185px;
             }
+
             .avatar-inner {
                 width: 172px;
                 height: 172px;
             }
         }
+
+        @media (max-width: 480px) {
+            #ai-chat-box {
+                width: calc(100vw - 30px) !important;
+                height: min(530px, 75vh) !important;
+                left: -10px !important;
+            }
+
+            .semesters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
+
 <body>
 
     <div class="bio-background-layer" id="symbolsLayer" aria-hidden="true">
+
         <svg class="dna-helix-svg" viewBox="0 0 120 420" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M25 10 C 95 60, 95 110, 25 160 C -45 210, 95 260, 25 310 C -45 360, 95 400, 25 410" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
             <path d="M95 10 C 25 60, 25 110, 95 160 C 165 210, 25 260, 95 310 C 165 360, 25 400, 95 410" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
@@ -540,9 +533,12 @@
             <line x1="38" y1="285" x2="82" y2="285" stroke="#38bdf8" stroke-width="2.5"/>
             <line x1="15" y1="335" x2="105" y2="335" stroke="#ec4899" stroke-width="2.5" stroke-dasharray="4 4"/>
             <line x1="38" y1="385" x2="82" y2="385" stroke="#facc15" stroke-width="2.5"/>
-            <circle cx="38" cy="35" r="4" fill="#facc15"/><circle cx="82" cy="35" r="4" fill="#38bdf8"/>
-            <circle cx="15" cy="185" r="4" fill="#ec4899"/><circle cx="105" cy="185" r="4" fill="#facc15"/>
-            <circle cx="15" cy="335" r="4" fill="#38bdf8"/><circle cx="105" cy="335" r="4" fill="#ec4899"/>
+            <circle cx="38" cy="35" r="4" fill="#facc15"/>
+            <circle cx="82" cy="35" r="4" fill="#38bdf8"/>
+            <circle cx="15" cy="185" r="4" fill="#ec4899"/>
+            <circle cx="105" cy="185" r="4" fill="#facc15"/>
+            <circle cx="15" cy="335" r="4" fill="#38bdf8"/>
+            <circle cx="105" cy="335" r="4" fill="#ec4899"/>
         </svg>
 
         <svg class="cell-structure-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -553,6 +549,7 @@
             <ellipse cx="68" cy="82" rx="18" ry="9" transform="rotate(-35 68 82)" stroke="#facc15" stroke-width="2"/>
             <ellipse cx="172" cy="155" rx="20" ry="10" transform="rotate(-30 172 155)" stroke="#38bdf8" stroke-width="2"/>
         </svg>
+
     </div>
 
     <div class="live-ticker-wrapper">
@@ -562,6 +559,7 @@
     </div>
 
     <main class="container">
+
         <div class="top-nav">
             <a href="index.html" class="back-portal-btn">← العودة للرئيسية العامة للمنصة</a>
         </div>
@@ -572,20 +570,25 @@
                     <span>🧬</span>
                     <span>دورة اللُّجَين في العلوم الحياتية</span>
                 </div>
+
                 <h1 class="hero-title">الحقيبة التعليمية التفاعلية الشاملة</h1>
                 <p class="hero-subtitle">المرجع المتكامل للدروس، الدوسيات، والأسئلة الوزارية</p>
+
                 <div class="teacher-pill">
                     <span>👨‍🏫</span>
                     <span>الأستاذ محمد نور الصلاحات</span>
                 </div>
+
                 <blockquote class="inspirational-quote">
                     «في كل خليةٍ حيةٍ آيةٌ من الإتقان، ومع كل خطوةٍ في العلم تقترب خطوةً من صناعة مستقبلك.»
                 </blockquote>
             </div>
+
             <div class="avatar-wrapper">
                 <div class="avatar-glow-ring"></div>
                 <div class="avatar-inner">
-                    <img src="teacher.jpg" alt="الأستاذ محمد نور الصلاحات" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'text-align:center;color:#facc15;font-weight:700;padding:15px;\'>🧬<br>أ. محمد نور الصلاحات</div>';">
+                    <img src="teacher.jpg" alt="الأستاذ محمد نور الصلاحات"
+                        onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'text-align:center;color:#facc15;font-weight:700;padding:15px;\'>🧬<br>أ. محمد نور الصلاحات</div>';">
                 </div>
             </div>
         </section>
@@ -595,98 +598,129 @@
         </div>
 
         <section class="semesters-grid">
+
             <a href="term1.html" class="card">
                 <div class="card-icon">🔬</div>
                 <h3 class="card-title">الفصل الدراسي الأول</h3>
                 <p class="card-desc">يشمل الوحدات الدراسية، الدروس المشروحة، الدوسيات الشاملة، والأسئلة الوزارية وإجاباتها.</p>
                 <span class="card-btn">دخول الفصل الأول ←</span>
             </a>
+
             <div class="card locked" aria-disabled="true">
                 <div class="card-icon">🧬</div>
                 <h3 class="card-title">الفصل الدراسي الثاني</h3>
                 <p class="card-desc">سيتم تفعيل محتوى الفصل الدراسي الثاني فور البدء به وتجهيز دوسياته وملفاته.</p>
                 <span class="locked-badge">🔒 يتوفر قريباً ⏳</span>
             </div>
+
         </section>
+
     </main>
 
     <footer>
         جميع الحقوق محفوظة &copy; 2026 • دورة <span>اللجين في العلوم الحياتية</span> | إعداد <span>الأستاذ محمد نور الصلاحات</span>
     </footer>
 
-    <!-- زر ونافذة AI لجين العائمة -->
+    <!-- نافذة AI لجين -->
     <div id="ai-chat-widget" style="position: fixed; bottom: 25px; left: 25px; z-index: 9999; font-family: 'Cairo', sans-serif;">
-        <button id="ai-toggle-btn" onclick="toggleChat()" style="background: linear-gradient(135deg, #facc15, #f59e0b); color: #0f021e; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4); display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1rem; transition: transform 0.3s ease;">
+
+        <button id="ai-toggle-btn" onclick="toggleChat()"
+            style="background: linear-gradient(135deg, #facc15, #f59e0b); color: #0f021e; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4); display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1rem; transition: transform 0.3s ease;">
             <span style="font-size: 1.4rem;">🧬</span> AI لجين
         </button>
 
-        <div id="ai-chat-box" style="display: none; position: absolute; bottom: 75px; left: 0; width: 370px; height: 530px; background: rgba(30, 3, 56, 0.96); backdrop-filter: blur(16px); border: 2px solid rgba(250, 204, 21, 0.45); border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); flex-direction: column; overflow: hidden;">
+        <div id="ai-chat-box"
+            style="display: none; position: absolute; bottom: 75px; left: 0; width: 370px; height: 530px; background: rgba(30, 3, 56, 0.96); backdrop-filter: blur(16px); border: 2px solid rgba(250, 204, 21, 0.45); border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); flex-direction: column; overflow: hidden;">
+
             <div style="background: rgba(250, 204, 21, 0.2); padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(250, 204, 21, 0.3);">
                 <span style="color: #fff; font-weight: 900; font-size: 1rem;">🧬 مساعد الأحياء - AI لجين</span>
                 <button onclick="toggleChat()" style="background: none; border: none; color: #facc15; font-size: 1.2rem; cursor: pointer;">✕</button>
             </div>
-            
+
             <div id="ai-messages" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: #fff;">
                 <div style="background: rgba(250, 204, 21, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(250, 204, 21, 0.3);">
                     أهلاً بك! أنا AI لجين، مساعدك الذكي في مادة الأحياء والمعتمد على كتاب المادة. كيف أساعدك اليوم؟
                 </div>
             </div>
-            
-            <!-- معاينة الصورة المرفقة -->
+
             <div id="image-preview-container" style="display: none; padding: 8px 15px; background: rgba(15, 2, 30, 0.9); align-items: center; gap: 10px; border-top: 1px solid rgba(250, 204, 21, 0.2);">
                 <img id="img-preview" src="" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid #facc15;">
                 <span style="font-size: 0.8rem; color: #facc15; flex: 1;">تم إرفاق الصورة بنجاح</span>
                 <button onclick="removeImage()" style="background: none; border: none; color: #ef4444; cursor: pointer; font-weight: bold;">حذف</button>
             </div>
 
-            <!-- شريط الكتابة وأزرار الإرفاق والتصوير -->
             <div style="padding: 12px; background: rgba(15, 2, 30, 0.85); border-top: 1px solid rgba(250, 204, 21, 0.3); display: flex; gap: 6px; align-items: center;">
+
                 <label style="cursor: pointer; background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.3); padding: 8px 9px; border-radius: 10px; font-size: 1rem;" title="اختر صورة من الجهاز">
-                    📁 <input type="file" id="ai-file-input" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                    📁
+                    <input type="file" id="ai-file-input" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
                 </label>
+
                 <label style="cursor: pointer; background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.3); padding: 8px 9px; border-radius: 10px; font-size: 1rem;" title="التقاط صورة بالكاميرا">
-                    📷 <input type="file" id="ai-camera-input" accept="image/*" capture="environment" style="display: none;" onchange="handleImageUpload(event)">
+                    📷
+                    <input type="file" id="ai-camera-input" accept="image/*" capture="environment" style="display: none;" onchange="handleImageUpload(event)">
                 </label>
-                
-                <input type="text" id="ai-input" placeholder="اكتب سؤالك أو ارفق صورة..." onkeypress="handleKeyPress(event)" style="flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(250, 204, 21, 0.3); padding: 10px 12px; border-radius: 10px; color: #fff; outline: none; font-family: 'Cairo', sans-serif; font-size: 0.9rem;">
-                <button onclick="sendMessage('biology')" style="background: #facc15; color: #0f021e; border: none; padding: 0 14px; border-radius: 10px; font-weight: 900; cursor: pointer; height: 41px;">إرسال</button>
+
+                <input type="text" id="ai-input" placeholder="اكتب سؤالك أو ارفق صورة..."
+                    onkeypress="handleKeyPress(event)"
+                    style="flex: 1; min-width: 0; background: rgba(255,255,255,0.08); border: 1px solid rgba(250, 204, 21, 0.3); padding: 10px 12px; border-radius: 10px; color: #fff; outline: none; font-family: 'Cairo', sans-serif; font-size: 0.9rem;">
+
+                <button onclick="sendMessage('biology')"
+                    style="background: #facc15; color: #0f021e; border: none; padding: 0 14px; border-radius: 10px; font-weight: 900; cursor: pointer; height: 41px;">
+                    إرسال
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- سكربت الحركات الخلفية وتشغيل AI لجين -->
     <script>
-
         const AI_API_URL = "https://allujain-ai.daabes-hussain.workers.dev/api/chat";
+
         let attachedImageBase64 = null;
         let aiSending = false;
 
         document.addEventListener("DOMContentLoaded", () => {
             const layer = document.getElementById("symbolsLayer");
-            const bioSymbols = ["A", "T", "C", "G", "U", "DNA", "RNA", "ATP", "O₂", "CO₂", "H₂O", "pH", "NADH", "R", "M", "X", "Q"];
+
+            const bioSymbols = [
+                "A", "T", "C", "G", "U", "DNA", "RNA",
+                "ATP", "O₂", "CO₂", "H₂O", "pH", "NADH",
+                "R", "M", "X", "Q"
+            ];
+
             const columnCount = 14;
 
             for (let i = 0; i < columnCount; i++) {
                 const col = document.createElement("div");
                 col.className = "symbol-column";
+
                 col.style.left = `${(i * (100 / columnCount)) + 2}%`;
+
                 const duration = 18 + Math.random() * 14;
                 const delay = -(Math.random() * 20);
+
                 col.style.animationDuration = `${duration}s`;
                 col.style.animationDelay = `${delay}s`;
 
                 for (let j = 0; j < 8; j++) {
                     const span = document.createElement("span");
-                    span.textContent = bioSymbols[Math.floor(Math.random() * bioSymbols.length)];
+
+                    span.textContent = bioSymbols[
+                        Math.floor(Math.random() * bioSymbols.length)
+                    ];
+
                     col.appendChild(span);
                 }
+
                 layer.appendChild(col);
             }
         });
 
         function toggleChat() {
             const box = document.getElementById("ai-chat-box");
-            box.style.display = box.style.display === "flex" ? "none" : "flex";
+
+            box.style.display =
+                box.style.display === "flex" ? "none" : "flex";
         }
 
         function handleKeyPress(e) {
@@ -698,122 +732,295 @@
 
         function appendMessage(content, type = "assistant", imageData = null) {
             const messages = document.getElementById("ai-messages");
+
             const bubble = document.createElement("div");
+
             bubble.style.cssText = type === "user"
                 ? "background:rgba(250,204,21,.3);padding:10px 14px;border-radius:12px;max-width:85%;align-self:flex-end;white-space:pre-wrap;overflow-wrap:anywhere;"
                 : "background:rgba(250,204,21,.15);padding:10px 14px;border-radius:12px;max-width:90%;border:1px solid rgba(250,204,21,.3);white-space:pre-wrap;overflow-wrap:anywhere;";
+
             if (content) {
                 const textNode = document.createElement("div");
                 textNode.textContent = content;
                 bubble.appendChild(textNode);
             }
+
             if (imageData) {
                 const img = document.createElement("img");
+
                 img.src = imageData;
                 img.alt = "الصورة المرفقة";
+
                 img.style.cssText = "max-width:100%;max-height:180px;object-fit:contain;border-radius:8px;margin-top:6px;";
+
                 bubble.appendChild(img);
             }
+
             messages.appendChild(bubble);
             messages.scrollTop = messages.scrollHeight;
+
             return bubble;
         }
 
         function appendError(message) {
             const messages = document.getElementById("ai-messages");
+
             const bubble = document.createElement("div");
-            bubble.style.cssText = "background:rgba(239,68,68,.2);padding:10px 14px;border-radius:12px;max-width:90%;color:#fecaca;white-space:pre-wrap;";
+
+            bubble.style.cssText = "background:rgba(239,68,68,.2);padding:10px 14px;border-radius:12px;max-width:90%;color:#fecaca;white-space:pre-wrap;overflow-wrap:anywhere;";
+
             bubble.textContent = message;
+
             messages.appendChild(bubble);
             messages.scrollTop = messages.scrollHeight;
         }
 
         function handleImageUpload(event) {
             const file = event.target.files && event.target.files[0];
+
             if (!file) return;
+
             if (!file.type.startsWith("image/")) {
                 appendError("الرجاء اختيار ملف صورة صالح.");
                 event.target.value = "";
                 return;
             }
+
             if (file.size > 5 * 1024 * 1024) {
                 appendError("حجم الصورة كبير. الحد الأقصى 5 ميغابايت.");
                 event.target.value = "";
                 return;
             }
+
             const reader = new FileReader();
+
             reader.onload = function(e) {
                 attachedImageBase64 = e.target.result;
+
                 document.getElementById("img-preview").src = attachedImageBase64;
+
                 document.getElementById("image-preview-container").style.display = "flex";
             };
-            reader.onerror = function() { appendError("تعذر قراءة الصورة. حاول اختيارها مرة أخرى."); };
+
+            reader.onerror = function() {
+                appendError("تعذر قراءة الصورة. حاول اختيارها مرة أخرى.");
+            };
+
             reader.readAsDataURL(file);
         }
 
         function removeImage() {
             attachedImageBase64 = null;
+
             const preview = document.getElementById("image-preview-container");
+
             if (preview) preview.style.display = "none";
+
             const img = document.getElementById("img-preview");
+
             if (img) img.removeAttribute("src");
+
             const fileInput = document.getElementById("ai-file-input");
             const cameraInput = document.getElementById("ai-camera-input");
+
             if (fileInput) fileInput.value = "";
             if (cameraInput) cameraInput.value = "";
         }
 
+        // قراءة أخطاء الخادم بصيغة JSON عند الحاجة
+        async function readServerError(response) {
+            const data = await response.json().catch(() => ({}));
+
+            return data.error || data.message ||
+                `تعذر إكمال الطلب (HTTP ${response.status}).`;
+        }
+
+        // قراءة بيانات Gemini المتدفقة بصيغة SSE
+        function extractTextFromGeminiChunk(chunk) {
+            return chunk?.candidates?.[0]?.content?.parts
+                ?.map(part => part.text || "")
+                .join("") || "";
+        }
+
         async function sendMessage(courseType) {
             const input = document.getElementById("ai-input");
-            const sendButton = document.querySelector("#ai-chat-box button[onclick*='sendMessage']");
+
+            const sendButton = document.querySelector(
+                "#ai-chat-box button[onclick*='sendMessage']"
+            );
+
             const text = input.value.trim();
+
             if (aiSending || (!text && !attachedImageBase64)) return;
 
-            if (!AI_API_URL.startsWith("https://") || AI_API_URL.includes("YOUR-WORKER")) {
-                appendError("بقي إعداد رابط الخادم: ضع رابط Cloudflare Worker مكان YOUR-WORKER في AI_API_URL.");
+            if (!AI_API_URL.startsWith("https://") ||
+                AI_API_URL.includes("YOUR-WORKER")) {
+                appendError("تحقق من رابط Cloudflare Worker في AI_API_URL.");
                 return;
             }
 
             const currentImage = attachedImageBase64;
-            appendMessage(text || "اشرح هذه الصورة", "user", currentImage);
+
+            appendMessage(
+                text || "اشرح هذه الصورة",
+                "user",
+                currentImage
+            );
+
             input.value = "";
             removeImage();
 
-            const loading = appendMessage("جاري تجهيز الإجابة... ⏳", "assistant");
+            const loading = appendMessage(
+                "جاري الاتصال بالمساعد... ⏳",
+                "assistant"
+            );
+
             aiSending = true;
             input.disabled = true;
+
             if (sendButton) sendButton.disabled = true;
+
+            let assistantBubble = null;
+            let assistantText = "";
+            let reader = null;
 
             try {
                 const response = await fetch(AI_API_URL, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
                     body: JSON.stringify({
                         course: courseType,
-                        message: text || "اشرح الصورة المرفقة شرحاً علمياً واضحاً.",
+
+                        message: text ||
+                            "اشرح الصورة المرفقة شرحاً علمياً واضحاً.",
+
                         image: currentImage
                     })
                 });
 
-                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(await readServerError(response));
+                }
+
+                if (!response.body) {
+                    throw new Error(
+                        "المتصفح لا يدعم استقبال الإجابة المباشرة."
+                    );
+                }
+
+                loading.textContent =
+                    "تم الاتصال! جاري كتابة الإجابة...";
+
+                reader = response.body.getReader();
+
+                const decoder = new TextDecoder("utf-8");
+
+                let buffer = "";
+
+                function displayText(textPart) {
+                    if (!textPart) return;
+
+                    assistantText += textPart;
+
+                    if (!assistantBubble) {
+                        loading.remove();
+                        assistantBubble = appendMessage("", "assistant");
+                    }
+
+                    assistantBubble.textContent = assistantText;
+
+                    const messages = document.getElementById("ai-messages");
+
+                    messages.scrollTop = messages.scrollHeight;
+                }
+
+                function processEvent(event) {
+                    const lines = event.split(/\r?\n/);
+
+                    for (const line of lines) {
+                        if (!line.startsWith("data:")) continue;
+
+                        const jsonText = line.slice(5).trim();
+
+                        if (!jsonText || jsonText === "[DONE]") continue;
+
+                        let chunk;
+
+                        try {
+                            chunk = JSON.parse(jsonText);
+                        } catch (error) {
+                            console.warn(
+                                "تعذر تحليل جزء من الإجابة:",
+                                error
+                            );
+                            continue;
+                        }
+
+                        displayText(extractTextFromGeminiChunk(chunk));
+                    }
+                }
+
+                while (true) {
+                    const { value, done } = await reader.read();
+
+                    if (done) break;
+
+                    buffer += decoder.decode(value, { stream: true });
+
+                    const events = buffer.split(/\r?\n\r?\n/);
+
+                    buffer = events.pop() || "";
+
+                    for (const event of events) {
+                        processEvent(event);
+                    }
+                }
+
+                buffer += decoder.decode();
+
+                if (buffer.trim()) {
+                    processEvent(buffer);
+                }
+
+                if (!assistantText.trim()) {
+                    throw new Error(
+                        "وصل رد فارغ من Gemini. حاول مرة أخرى."
+                    );
+                }
+
+            } catch (error) {
+                if (reader) {
+                    try {
+                        await reader.cancel();
+                    } catch (_) {}
+                }
+
                 loading.remove();
 
-                if (!response.ok) {
-                    throw new Error(data.error || `تعذر إكمال الطلب (HTTP ${response.status}).`);
+                if (assistantBubble) {
+                    assistantBubble.remove();
                 }
-                if (!data.reply) throw new Error("وصل رد غير مكتمل من الخادم.");
-                appendMessage(data.reply, "assistant");
-            } catch (error) {
-                loading.remove();
-                appendError(error.message || "تعذر الاتصال بالمساعد. تحقق من الإنترنت ورابط الخادم.");
+
+                appendError(
+                    error.message ||
+                    "تعذر الاتصال بالمساعد. تحقق من الإنترنت ورابط الخادم."
+                );
+
             } finally {
                 aiSending = false;
+
                 input.disabled = false;
+
                 if (sendButton) sendButton.disabled = false;
+
                 input.focus();
             }
         }
-
     </script>
+
 </body>
 </html>
