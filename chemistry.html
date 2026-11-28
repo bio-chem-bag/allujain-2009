@@ -622,6 +622,7 @@
             box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
         }
         function handleKeyPress(e) { if (e.key === 'Enter') sendMessage('chemistry'); }
+        
         async function sendMessage(courseType) {
             const input = document.getElementById('ai-input');
             const messages = document.getElementById('ai-messages');
@@ -637,15 +638,21 @@
             messages.scrollTop = messages.scrollHeight;
 
             try {
-                const res = await fetch('/.netlify/functions/chat', {
+                const apiKey = "AQ.Ab8RN6J_ul_rZbqYQg7Xd5gMb0-rivWpOZ0sCkU26GWn7Et36Q";
+                const systemPrompt = "أنت 'Atom AI'، أستاذ وخبير مادة الكيمياء للثانوية العامة (جيل 2009). قدم إجابات دقيقة ومعادلات صحيحة تفصيلية معتمدة على كتاب المادة.";
+
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: text, course: courseType })
+                    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: systemPrompt + "\n\nسؤال الطالب: " + text }] }] })
                 });
+
                 const data = await res.json();
                 document.getElementById(loadingId).remove();
-                if (data.reply) {
-                    messages.innerHTML += `<div style="background: rgba(56, 189, 248, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(56, 189, 248, 0.3);">${data.reply}</div>`;
+                
+                if (data.candidates && data.candidates[0].content && data.candidates[0].content.parts) {
+                    const reply = data.candidates[0].content.parts[0].text;
+                    messages.innerHTML += `<div style="background: rgba(56, 189, 248, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(56, 189, 248, 0.3);">${reply}</div>`;
                 } else {
                     messages.innerHTML += `<div style="background: rgba(239, 68, 68, 0.2); padding: 10px 14px; border-radius: 12px; max-width: 85%;">عذراً، حدث خطأ.</div>`;
                 }

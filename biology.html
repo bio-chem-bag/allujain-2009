@@ -614,7 +614,7 @@
         جميع الحقوق محفوظة &copy; 2026 • دورة <span>اللجين في العلوم الحياتية</span> | إعداد <span>الأستاذ محمد نور الصلاحات</span>
     </footer>
 
-    <!-- زر ونافذة AI لجين العائمة (بارزة ومكتوب اسمها بوضوح + خيارين لإرفاق الصور والتصوير) -->
+    <!-- زر ونافذة AI لجين العائمة -->
     <div id="ai-chat-widget" style="position: fixed; bottom: 25px; left: 25px; z-index: 9999; font-family: 'Cairo', sans-serif;">
         <button id="ai-toggle-btn" onclick="toggleChat()" style="background: linear-gradient(135deg, #facc15, #f59e0b); color: #0f021e; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4); display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1rem; transition: transform 0.3s ease;">
             <span style="font-size: 1.4rem;">🧬</span> AI لجين
@@ -641,11 +641,9 @@
 
             <!-- شريط الكتابة وأزرار الإرفاق والتصوير -->
             <div style="padding: 12px; background: rgba(15, 2, 30, 0.85); border-top: 1px solid rgba(250, 204, 21, 0.3); display: flex; gap: 6px; align-items: center;">
-                <!-- زر اختيار صورة من الملفات -->
                 <label style="cursor: pointer; background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.3); padding: 8px 9px; border-radius: 10px; font-size: 1rem;" title="اختر صورة من الجهاز">
                     📁 <input type="file" id="ai-file-input" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
                 </label>
-                <!-- زر فتح الكاميرا للتصوير المباشر -->
                 <label style="cursor: pointer; background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.3); padding: 8px 9px; border-radius: 10px; font-size: 1rem;" title="التقاط صورة بالكاميرا">
                     📷 <input type="file" id="ai-camera-input" accept="image/*" capture="environment" style="display: none;" onchange="handleImageUpload(event)">
                 </label>
@@ -736,16 +734,29 @@
             messages.scrollTop = messages.scrollHeight;
 
             try {
-                const res = await fetch('/.netlify/functions/chat', {
+                const apiKey = "AQ.Ab8RN6J_ul_rZbqYQg7Xd5gMb0-rivWpOZ0sCkU26GWn7Et36Q";
+                const systemPrompt = "أنت 'AI لجين'، أستاذ وخبير مادة الأحياء للثانوية العامة (جيل 2009). قدم إجابات علمية دقيقة ومبسطة ومعتمدة على كتاب المادة.";
+
+                let parts = [{ text: systemPrompt + "\n\nسؤال الطالب: " + (text || "اشرح هذه الصورة") }];
+                if (currentImage) {
+                    const matches = currentImage.match(/^data:(.+);base64,(.+)$/);
+                    if (matches) {
+                        parts.push({ inlineData: { mimeType: matches[1], data: matches[2] } });
+                    }
+                }
+
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: text, course: courseType, image: currentImage })
+                    body: JSON.stringify({ contents: [{ role: 'user', parts: parts }] })
                 });
+
                 const data = await res.json();
                 document.getElementById(loadingId).remove();
                 
-                if (data.reply) {
-                    messages.innerHTML += `<div style="background: rgba(250, 204, 21, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(250, 204, 21, 0.3);">${data.reply}</div>`;
+                if (data.candidates && data.candidates[0].content && data.candidates[0].content.parts) {
+                    const reply = data.candidates[0].content.parts[0].text;
+                    messages.innerHTML += `<div style="background: rgba(250, 204, 21, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(250, 204, 21, 0.3);">${reply}</div>`;
                 } else {
                     messages.innerHTML += `<div style="background: rgba(239, 68, 68, 0.2); padding: 10px 14px; border-radius: 12px; max-width: 85%;">عذراً، لم أتمكن من جلب الرد.</div>`;
                 }
