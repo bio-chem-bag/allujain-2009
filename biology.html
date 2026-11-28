@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -24,13 +23,7 @@
             --text-main: #ffffff;
             --text-muted: #cbd5e1;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Cairo', sans-serif;
             background: radial-gradient(circle at center, var(--bg-center) 0%, var(--bg-mid) 50%, var(--bg-edge) 100%);
@@ -42,478 +35,64 @@
             display: flex;
             flex-direction: column;
         }
-
-        .bio-background-layer {
-            position: fixed;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .dna-helix-svg {
-            position: absolute;
-            top: 8%;
-            left: 3%;
-            width: 170px;
-            height: 520px;
-            opacity: 0.14;
-            animation: dnaFloat 9s ease-in-out infinite alternate;
-            filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.3));
-        }
-
-        .cell-structure-svg {
-            position: absolute;
-            bottom: 6%;
-            right: 2%;
-            width: 260px;
-            height: 260px;
-            opacity: 0.13;
-            animation: cellRotate 35s linear infinite;
-            filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.3));
-        }
-
-        .molecule-svg {
-            position: absolute;
-            top: 12%;
-            right: 8%;
-            width: 150px;
-            height: 150px;
-            opacity: 0.12;
-            animation: dnaFloat 11s ease-in-out infinite alternate-reverse;
-        }
-
-        @keyframes dnaFloat {
-            0% { transform: translateY(0px) rotate(-2deg); }
-            100% { transform: translateY(-28px) rotate(3deg); }
-        }
-
-        @keyframes cellRotate {
-            0% { transform: rotate(0deg) scale(1); }
-            50% { transform: rotate(180deg) scale(1.06); }
-            100% { transform: rotate(360deg) scale(1); }
-        }
-
-        .symbol-column {
-            position: absolute;
-            bottom: -20%;
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
-            font-family: 'Cairo', monospace;
-            font-weight: 900;
-            font-size: 1.15rem;
-            color: rgba(250, 204, 21, 0.08);
-            user-select: none;
-            animation: floatUp linear infinite;
-        }
-
-        .symbol-column:nth-child(even) {
-            color: rgba(56, 189, 248, 0.08);
-        }
-
-        @keyframes floatUp {
-            0% { transform: translateY(0); opacity: 0; }
-            15% { opacity: 1; }
-            85% { opacity: 1; }
-            100% { transform: translateY(-135vh); opacity: 0; }
-        }
-
-        .live-ticker-wrapper {
-            position: relative;
-            z-index: 10;
-            background: linear-gradient(90deg, var(--pink-accent), var(--orange-bright), var(--gold-bright), var(--cyan-accent));
-            background-size: 200% 200%;
-            animation: gradientFlow 8s ease infinite;
-            color: #0f021e;
-            font-weight: 900;
-            padding: 10px 0;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-        }
-
-        @keyframes gradientFlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .ticker-content {
-            display: inline-block;
-            white-space: nowrap;
-            padding-right: 100%;
-            animation: tickerMove 25s linear infinite;
-            font-size: 0.96rem;
-        }
-
-        .live-ticker-wrapper:hover .ticker-content {
-            animation-play-state: paused;
-        }
-
-        @keyframes tickerMove {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(100%); }
-        }
-
-        .container {
-            position: relative;
-            z-index: 5;
-            max-width: 1100px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 30px 20px 60px;
-            flex: 1;
-        }
-
-        .top-nav {
-            width: 100%;
-            display: flex;
-            justify-content: flex-start;
-            margin-bottom: 22px;
-        }
-
-        .back-portal-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(250, 204, 21, 0.14);
-            border: 1.5px solid rgba(250, 204, 21, 0.45);
-            color: var(--gold-bright);
-            padding: 7px 22px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 700;
-            transition: all 0.3s ease;
-        }
-
-        .back-portal-btn:hover {
-            background: var(--gold-bright);
-            color: #0f021e;
-            box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
-        }
-
-        .hero-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 2px solid var(--glass-border);
-            border-radius: 28px;
-            padding: 40px 35px;
-            margin-bottom: 50px;
-            box-shadow: 0 0 38px rgba(250, 204, 21, 0.2), inset 0 0 22px rgba(255, 255, 255, 0.05);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 35px;
-            flex-wrap: wrap;
-        }
-
-        .hero-info {
-            flex: 1;
-            min-width: 280px;
-        }
-
-        .course-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(250, 204, 21, 0.16);
-            border: 1.5px solid var(--gold-bright);
-            color: var(--gold-bright);
-            padding: 7px 20px;
-            border-radius: 50px;
-            font-weight: 900;
-            font-size: 0.98rem;
-            margin-bottom: 16px;
-            box-shadow: 0 0 18px rgba(250, 204, 21, 0.25);
-        }
-
-        .hero-title {
-            font-size: 2.55rem;
-            font-weight: 900;
-            line-height: 1.25;
-            margin-bottom: 10px;
-            background: linear-gradient(to left, #ffffff, #facc15, #f59e0b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-subtitle {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--cyan-accent);
-            margin-bottom: 18px;
-        }
-
-        .teacher-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, var(--gold-bright), var(--orange-bright));
-            color: #0f021e;
-            font-weight: 900;
-            font-size: 1.15rem;
-            padding: 10px 26px;
-            border-radius: 14px;
-            margin-bottom: 22px;
-            box-shadow: 0 6px 22px rgba(245, 158, 11, 0.45);
-        }
-
-        .inspirational-quote {
-            font-family: 'Amiri', serif;
-            font-size: 1.45rem;
-            line-height: 1.85;
-            color: #f8fafc;
-            border-right: 4px solid var(--cyan-accent);
-            background: rgba(56, 189, 248, 0.08);
-            padding: 14px 20px;
-            border-radius: 0 14px 14px 0;
-        }
-
-        .avatar-wrapper {
-            position: relative;
-            width: 225px;
-            height: 225px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto;
-            flex-shrink: 0;
-        }
-
-        .avatar-glow-ring {
-            position: absolute;
-            inset: -6px;
-            border-radius: 50%;
-            background: conic-gradient(from 0deg, var(--gold-bright), var(--pink-accent), var(--cyan-accent), var(--orange-bright), var(--gold-bright));
-            animation: glowSpin 5s linear infinite;
-            filter: blur(2px);
-            box-shadow: 0 0 34px rgba(236, 72, 153, 0.45);
-        }
-
-        @keyframes glowSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .avatar-inner {
-            position: relative;
-            width: 211px;
-            height: 211px;
-            border-radius: 50%;
-            background: var(--bg-edge);
-            border: 4px solid var(--bg-mid);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2;
-        }
-
-        .avatar-inner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .section-header h2 {
-            font-size: 1.85rem;
-            font-weight: 900;
-            color: var(--gold-bright);
-            display: inline-block;
-            position: relative;
-            padding-bottom: 12px;
-        }
-
-        .section-header h2::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 10%;
-            right: 10%;
-            height: 3px;
-            border-radius: 3px;
-            background: linear-gradient(90deg, transparent, var(--gold-bright), var(--pink-accent), transparent);
-        }
-
-        .semesters-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 32px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .card {
-            position: relative;
-            background: rgba(30, 3, 56, 0.72);
-            backdrop-filter: blur(14px);
-            border: 2px solid rgba(250, 204, 21, 0.35);
-            border-radius: 26px;
-            padding: 38px 28px;
-            text-decoration: none;
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-            overflow: hidden;
-        }
-
-        .card:not(.locked):hover {
-            transform: translateY(-10px);
-            border-color: var(--gold-bright);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 30px rgba(250, 204, 21, 0.4);
-        }
-
-        .card-icon {
-            width: 82px;
-            height: 82px;
-            border-radius: 22px;
-            background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(236, 72, 153, 0.2));
-            border: 1.5px solid rgba(250, 204, 21, 0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            margin-bottom: 22px;
-            transition: transform 0.35s ease, background 0.35s ease;
-        }
-
-        .card:not(.locked):hover .card-icon {
-            transform: scale(1.1) rotate(-4deg);
-            background: linear-gradient(135deg, var(--gold-bright), var(--orange-bright));
-            color: #0f021e;
-        }
-
-        .card-title {
-            font-size: 1.55rem;
-            font-weight: 900;
-            margin-bottom: 12px;
-            color: #ffffff;
-        }
-
-        .card-desc {
-            font-size: 0.98rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin-bottom: 26px;
-        }
-
-        .card-btn {
-            margin-top: auto;
-            padding: 11px 30px;
-            border-radius: 14px;
-            font-size: 1rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(236, 72, 153, 0.2));
-            color: var(--cyan-accent);
-            border: 1.5px solid rgba(56, 189, 248, 0.5);
-            transition: all 0.3s ease;
-        }
-
-        .card:not(.locked):hover .card-btn {
-            background: linear-gradient(135deg, var(--gold-bright), var(--orange-bright));
-            color: #0f021e;
-            border-color: var(--gold-bright);
-            box-shadow: 0 5px 18px rgba(250, 204, 21, 0.4);
-        }
-
-        .card.locked {
-            background: rgba(15, 2, 30, 0.78);
-            border: 2px dashed rgba(148, 163, 184, 0.35);
-            cursor: not-allowed;
-            pointer-events: none;
-            opacity: 0.78;
-        }
-
-        .card.locked .card-icon {
-            background: rgba(148, 163, 184, 0.1);
-            border-color: rgba(148, 163, 184, 0.25);
-            filter: grayscale(1);
-        }
-
-        .card.locked .card-title {
-            color: #94a3b8;
-        }
-
-        .locked-badge {
-            margin-top: auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 24px;
-            border-radius: 50px;
-            border: 2px dotted var(--orange-bright);
-            background: rgba(245, 158, 11, 0.12);
-            color: var(--orange-bright);
-            font-weight: 700;
-            font-size: 0.98rem;
-        }
-
-        footer {
-            position: relative;
-            z-index: 5;
-            text-align: center;
-            padding: 25px 15px;
-            border-top: 1px solid rgba(250, 204, 21, 0.15);
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            margin-top: auto;
-        }
-
-        footer span {
-            color: var(--gold-bright);
-            font-weight: 700;
-        }
-
+        .bio-background-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+        .dna-helix-svg { position: absolute; top: 8%; left: 3%; width: 170px; height: 520px; opacity: 0.14; animation: dnaFloat 9s ease-in-out infinite alternate; filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.3)); }
+        .cell-structure-svg { position: absolute; bottom: 6%; right: 2%; width: 260px; height: 260px; opacity: 0.13; animation: cellRotate 35s linear infinite; filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.3)); }
+        .molecule-svg { position: absolute; top: 12%; right: 8%; width: 150px; height: 150px; opacity: 0.12; animation: dnaFloat 11s ease-in-out infinite alternate-reverse; }
+        @keyframes dnaFloat { 0% { transform: translateY(0px) rotate(-2deg); } 100% { transform: translateY(-28px) rotate(3deg); } }
+        @keyframes cellRotate { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.06); } 100% { transform: rotate(360deg) scale(1); } }
+        .symbol-column { position: absolute; bottom: -20%; display: flex; flex-direction: column; gap: 28px; font-family: 'Cairo', monospace; font-weight: 900; font-size: 1.15rem; color: rgba(250, 204, 21, 0.08); user-select: none; animation: floatUp linear infinite; }
+        .symbol-column:nth-child(even) { color: rgba(56, 189, 248, 0.08); }
+        @keyframes floatUp { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-135vh); opacity: 0; } }
+        .live-ticker-wrapper { position: relative; z-index: 10; background: linear-gradient(90deg, var(--pink-accent), var(--orange-bright), var(--gold-bright), var(--cyan-accent)); background-size: 200% 200%; animation: gradientFlow 8s ease infinite; color: #0f021e; font-weight: 900; padding: 10px 0; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); }
+        @keyframes gradientFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .ticker-content { display: inline-block; white-space: nowrap; padding-right: 100%; animation: tickerMove 25s linear infinite; font-size: 0.96rem; }
+        .live-ticker-wrapper:hover .ticker-content { animation-play-state: paused; }
+        @keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(100%); } }
+        .container { position: relative; z-index: 5; max-width: 1100px; width: 100%; margin: 0 auto; padding: 30px 20px 60px; flex: 1; }
+        .top-nav { width: 100%; display: flex; justify-content: flex-start; margin-bottom: 22px; }
+        .back-portal-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(250, 204, 21, 0.14); border: 1.5px solid rgba(250, 204, 21, 0.45); color: var(--gold-bright); padding: 7px 22px; border-radius: 50px; text-decoration: none; font-size: 0.95rem; font-weight: 700; transition: all 0.3s ease; }
+        .back-portal-btn:hover { background: var(--gold-bright); color: #0f021e; box-shadow: 0 0 18px rgba(250, 204, 21, 0.45); }
+        .hero-card { background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 2px solid var(--glass-border); border-radius: 28px; padding: 40px 35px; margin-bottom: 50px; box-shadow: 0 0 38px rgba(250, 204, 21, 0.2), inset 0 0 22px rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: space-between; gap: 35px; flex-wrap: wrap; }
+        .hero-info { flex: 1; min-width: 280px; }
+        .course-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(250, 204, 21, 0.16); border: 1.5px solid var(--gold-bright); color: var(--gold-bright); padding: 7px 20px; border-radius: 50px; font-weight: 900; font-size: 0.98rem; margin-bottom: 16px; box-shadow: 0 0 18px rgba(250, 204, 21, 0.25); }
+        .hero-title { font-size: 2.55rem; font-weight: 900; line-height: 1.25; margin-bottom: 10px; background: linear-gradient(to left, #ffffff, #facc15, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { font-size: 1.15rem; font-weight: 700; color: var(--cyan-accent); margin-bottom: 18px; }
+        .teacher-pill { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, var(--gold-bright), var(--orange-bright)); color: #0f021e; font-weight: 900; font-size: 1.15rem; padding: 10px 26px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 6px 22px rgba(245, 158, 11, 0.45); }
+        .inspirational-quote { font-family: 'Amiri', serif; font-size: 1.45rem; line-height: 1.85; color: #f8fafc; border-right: 4px solid var(--cyan-accent); background: rgba(56, 189, 248, 0.08); padding: 14px 20px; border-radius: 0 14px 14px 0; }
+        .avatar-wrapper { position: relative; width: 225px; height: 225px; display: flex; align-items: center; justify-content: center; margin: 0 auto; flex-shrink: 0; }
+        .avatar-glow-ring { position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(from 0deg, var(--gold-bright), var(--pink-accent), var(--cyan-accent), var(--orange-bright), var(--gold-bright)); animation: glowSpin 5s linear infinite; filter: blur(2px); box-shadow: 0 0 34px rgba(236, 72, 153, 0.45); }
+        @keyframes glowSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .avatar-inner { position: relative; width: 211px; height: 211px; border-radius: 50%; background: var(--bg-edge); border: 4px solid var(--bg-mid); overflow: hidden; display: flex; align-items: center; justify-content: center; z-index: 2; }
+        .avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+        .section-header { text-align: center; margin-bottom: 35px; }
+        .section-header h2 { font-size: 1.85rem; font-weight: 900; color: var(--gold-bright); display: inline-block; position: relative; padding-bottom: 12px; }
+        .section-header h2::after { content: ''; position: absolute; bottom: 0; left: 10%; right: 10%; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--gold-bright), var(--pink-accent), transparent); }
+        .semesters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; max-width: 900px; margin: 0 auto; }
+        .card { position: relative; background: rgba(30, 3, 56, 0.72); backdrop-filter: blur(14px); border: 2px solid rgba(250, 204, 21, 0.35); border-radius: 26px; padding: 38px 28px; text-decoration: none; color: var(--text-main); display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease; overflow: hidden; }
+        .card:not(.locked):hover { transform: translateY(-10px); border-color: var(--gold-bright); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 30px rgba(250, 204, 21, 0.4); }
+        .card-icon { width: 82px; height: 82px; border-radius: 22px; background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(236, 72, 153, 0.2)); border: 1.5px solid rgba(250, 204, 21, 0.45); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin-bottom: 22px; transition: transform 0.35s ease, background 0.35s ease; }
+        .card:not(.locked):hover .card-icon { transform: scale(1.1) rotate(-4deg); background: linear-gradient(135deg, var(--gold-bright), var(--orange-bright)); color: #0f021e; }
+        .card-title { font-size: 1.55rem; font-weight: 900; margin-bottom: 12px; color: #ffffff; }
+        .card-desc { font-size: 0.98rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 26px; }
+        .card-btn { margin-top: auto; padding: 11px 30px; border-radius: 14px; font-size: 1rem; font-weight: 900; background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(236, 72, 153, 0.2)); color: var(--cyan-accent); border: 1.5px solid rgba(56, 189, 248, 0.5); transition: all 0.3s ease; }
+        .card:not(.locked):hover .card-btn { background: linear-gradient(135deg, var(--gold-bright), var(--orange-bright)); color: #0f021e; border-color: var(--gold-bright); box-shadow: 0 5px 18px rgba(250, 204, 21, 0.4); }
+        .card.locked { background: rgba(15, 2, 30, 0.78); border: 2px dashed rgba(148, 163, 184, 0.35); cursor: not-allowed; pointer-events: none; opacity: 0.78; }
+        .card.locked .card-icon { background: rgba(148, 163, 184, 0.1); border-color: rgba(148, 163, 184, 0.25); filter: grayscale(1); }
+        .card.locked .card-title { color: #94a3b8; }
+        .locked-badge { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; padding: 9px 24px; border-radius: 50px; border: 2px dotted var(--orange-bright); background: rgba(245, 158, 11, 0.12); color: var(--orange-bright); font-weight: 700; font-size: 0.98rem; }
+        footer { position: relative; z-index: 5; text-align: center; padding: 25px 15px; border-top: 1px solid rgba(250, 204, 21, 0.15); color: var(--text-muted); font-size: 0.92rem; margin-top: auto; }
+        footer span { color: var(--gold-bright); font-weight: 700; }
         @media (max-width: 768px) {
-            .hero-card {
-                flex-direction: column-reverse;
-                text-align: center;
-                padding: 32px 22px;
-            }
-
-            .hero-title {
-                font-size: 1.95rem;
-            }
-
-            .inspirational-quote {
-                border-right: none;
-                border-top: 3px solid var(--cyan-accent);
-                border-radius: 14px;
-                font-size: 1.28rem;
-            }
-
-            .avatar-wrapper {
-                width: 185px;
-                height: 185px;
-            }
-
-            .avatar-inner {
-                width: 172px;
-                height: 172px;
-            }
+            .hero-card { flex-direction: column-reverse; text-align: center; padding: 32px 22px; }
+            .hero-title { font-size: 1.95rem; }
+            .inspirational-quote { border-right: none; border-top: 3px solid var(--cyan-accent); border-radius: 14px; font-size: 1.28rem; }
+            .avatar-wrapper { width: 185px; height: 185px; }
+            .avatar-inner { width: 172px; height: 172px; }
         }
-
         @media (max-width: 480px) {
-            #ai-chat-box {
-                width: calc(100vw - 30px) !important;
-                height: min(530px, 75vh) !important;
-                left: -10px !important;
-            }
-
-            .semesters-grid {
-                grid-template-columns: 1fr;
-            }
+            #ai-chat-box { width: calc(100vw - 30px) !important; height: min(530px, 75vh) !important; left: -10px !important; }
+            .semesters-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -521,7 +100,6 @@
 <body>
 
     <div class="bio-background-layer" id="symbolsLayer" aria-hidden="true">
-
         <svg class="dna-helix-svg" viewBox="0 0 120 420" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M25 10 C 95 60, 95 110, 25 160 C -45 210, 95 260, 25 310 C -45 360, 95 400, 25 410" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
             <path d="M95 10 C 25 60, 25 110, 95 160 C 165 210, 25 260, 95 310 C 165 360, 25 400, 95 410" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
@@ -549,7 +127,6 @@
             <ellipse cx="68" cy="82" rx="18" ry="9" transform="rotate(-35 68 82)" stroke="#facc15" stroke-width="2"/>
             <ellipse cx="172" cy="155" rx="20" ry="10" transform="rotate(-30 172 155)" stroke="#38bdf8" stroke-width="2"/>
         </svg>
-
     </div>
 
     <div class="live-ticker-wrapper">
@@ -662,10 +239,10 @@
                 </label>
 
                 <input type="text" id="ai-input" placeholder="اكتب سؤالك أو ارفق صورة..."
-                    onkeypress="handleKeyPress(event)"
+                    onkeydown="handleKeyPress(event)"
                     style="flex: 1; min-width: 0; background: rgba(255,255,255,0.08); border: 1px solid rgba(250, 204, 21, 0.3); padding: 10px 12px; border-radius: 10px; color: #fff; outline: none; font-family: 'Cairo', sans-serif; font-size: 0.9rem;">
 
-                <button onclick="sendMessage('biology')"
+                <button id="ai-send-btn" onclick="sendMessage('biology')"
                     style="background: #facc15; color: #0f021e; border: none; padding: 0 14px; border-radius: 10px; font-weight: 900; cursor: pointer; height: 41px;">
                     إرسال
                 </button>
@@ -675,56 +252,40 @@
 
     <script>
         const AI_API_URL = "https://allujain-ai.daabes-hussain.workers.dev/api/chat";
+        const AI_TIMEOUT_MS = 60000;
 
         let attachedImageBase64 = null;
         let aiSending = false;
+        const chatHistory = [];
 
         document.addEventListener("DOMContentLoaded", () => {
             const layer = document.getElementById("symbolsLayer");
-
-            const bioSymbols = [
-                "A", "T", "C", "G", "U", "DNA", "RNA",
-                "ATP", "O₂", "CO₂", "H₂O", "pH", "NADH",
-                "R", "M", "X", "Q"
-            ];
-
+            const bioSymbols = ["A","T","C","G","U","DNA","RNA","ATP","O₂","CO₂","H₂O","pH","NADH","R","M","X","Q"];
             const columnCount = 14;
 
             for (let i = 0; i < columnCount; i++) {
                 const col = document.createElement("div");
                 col.className = "symbol-column";
-
                 col.style.left = `${(i * (100 / columnCount)) + 2}%`;
-
-                const duration = 18 + Math.random() * 14;
-                const delay = -(Math.random() * 20);
-
-                col.style.animationDuration = `${duration}s`;
-                col.style.animationDelay = `${delay}s`;
+                col.style.animationDuration = `${18 + Math.random() * 14}s`;
+                col.style.animationDelay = `${-(Math.random() * 20)}s`;
 
                 for (let j = 0; j < 8; j++) {
                     const span = document.createElement("span");
-
-                    span.textContent = bioSymbols[
-                        Math.floor(Math.random() * bioSymbols.length)
-                    ];
-
+                    span.textContent = bioSymbols[Math.floor(Math.random() * bioSymbols.length)];
                     col.appendChild(span);
                 }
-
                 layer.appendChild(col);
             }
         });
 
         function toggleChat() {
             const box = document.getElementById("ai-chat-box");
-
-            box.style.display =
-                box.style.display === "flex" ? "none" : "flex";
+            box.style.display = box.style.display === "flex" ? "none" : "flex";
         }
 
         function handleKeyPress(e) {
-            if (e.key === "Enter" && !e.shiftKey) {
+            if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
                 e.preventDefault();
                 sendMessage("biology");
             }
@@ -732,12 +293,11 @@
 
         function appendMessage(content, type = "assistant", imageData = null) {
             const messages = document.getElementById("ai-messages");
-
             const bubble = document.createElement("div");
 
             bubble.style.cssText = type === "user"
                 ? "background:rgba(250,204,21,.3);padding:10px 14px;border-radius:12px;max-width:85%;align-self:flex-end;white-space:pre-wrap;overflow-wrap:anywhere;"
-                : "background:rgba(250,204,21,.15);padding:10px 14px;border-radius:12px;max-width:90%;border:1px solid rgba(250,204,21,.3);white-space:pre-wrap;overflow-wrap:anywhere;";
+                : "background:rgba(250,204,21,.15);padding:10px 14px;border-radius:12px;max-width:90%;border:1px solid rgba(250,204,21,.3);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;";
 
             if (content) {
                 const textNode = document.createElement("div");
@@ -747,37 +307,35 @@
 
             if (imageData) {
                 const img = document.createElement("img");
-
                 img.src = imageData;
                 img.alt = "الصورة المرفقة";
-
                 img.style.cssText = "max-width:100%;max-height:180px;object-fit:contain;border-radius:8px;margin-top:6px;";
-
                 bubble.appendChild(img);
             }
 
             messages.appendChild(bubble);
             messages.scrollTop = messages.scrollHeight;
-
             return bubble;
+        }
+
+        function setBubbleText(bubble, text) {
+            const node = bubble.firstElementChild || bubble;
+            node.textContent = text;
+            const messages = document.getElementById("ai-messages");
+            messages.scrollTop = messages.scrollHeight;
         }
 
         function appendError(message) {
             const messages = document.getElementById("ai-messages");
-
             const bubble = document.createElement("div");
-
             bubble.style.cssText = "background:rgba(239,68,68,.2);padding:10px 14px;border-radius:12px;max-width:90%;color:#fecaca;white-space:pre-wrap;overflow-wrap:anywhere;";
-
             bubble.textContent = message;
-
             messages.appendChild(bubble);
             messages.scrollTop = messages.scrollHeight;
         }
 
         function handleImageUpload(event) {
             const file = event.target.files && event.target.files[0];
-
             if (!file) return;
 
             if (!file.type.startsWith("image/")) {
@@ -786,237 +344,241 @@
                 return;
             }
 
-            if (file.size > 5 * 1024 * 1024) {
-                appendError("حجم الصورة كبير. الحد الأقصى 5 ميغابايت.");
-                event.target.value = "";
-                return;
-            }
-
             const reader = new FileReader();
-
-            reader.onload = function(e) {
-                attachedImageBase64 = e.target.result;
-
-                document.getElementById("img-preview").src = attachedImageBase64;
-
-                document.getElementById("image-preview-container").style.display = "flex";
+            reader.onload = function (e) {
+                // تصغير الصورة قبل الإرسال لتفادي رفض الخادم للحجم الكبير
+                resizeImage(e.target.result, 1280, 0.85)
+                    .then(dataUrl => {
+                        attachedImageBase64 = dataUrl;
+                        document.getElementById("img-preview").src = dataUrl;
+                        document.getElementById("image-preview-container").style.display = "flex";
+                    })
+                    .catch(() => appendError("تعذر معالجة الصورة. جرّب صورة أخرى."));
             };
-
-            reader.onerror = function() {
-                appendError("تعذر قراءة الصورة. حاول اختيارها مرة أخرى.");
-            };
-
+            reader.onerror = () => appendError("تعذر قراءة الصورة. حاول اختيارها مرة أخرى.");
             reader.readAsDataURL(file);
+        }
+
+        function resizeImage(dataUrl, maxSide, quality) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => {
+                    let { width, height } = img;
+                    const scale = Math.min(1, maxSide / Math.max(width, height));
+                    width = Math.round(width * scale);
+                    height = Math.round(height * scale);
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL("image/jpeg", quality));
+                };
+                img.onerror = reject;
+                img.src = dataUrl;
+            });
         }
 
         function removeImage() {
             attachedImageBase64 = null;
-
             const preview = document.getElementById("image-preview-container");
-
             if (preview) preview.style.display = "none";
-
             const img = document.getElementById("img-preview");
-
             if (img) img.removeAttribute("src");
-
             const fileInput = document.getElementById("ai-file-input");
             const cameraInput = document.getElementById("ai-camera-input");
-
             if (fileInput) fileInput.value = "";
             if (cameraInput) cameraInput.value = "";
         }
 
-        // قراءة أخطاء الخادم بصيغة JSON عند الحاجة
-        async function readServerError(response) {
-            const data = await response.json().catch(() => ({}));
+        // استخراج النص من أي صيغة رد محتملة (Gemini / OpenAI / نص بسيط / JSON مخصص)
+        function extractText(obj) {
+            if (obj == null) return "";
+            if (typeof obj === "string") return obj;
+            if (Array.isArray(obj)) return obj.map(extractText).join("");
 
-            return data.error || data.message ||
-                `تعذر إكمال الطلب (HTTP ${response.status}).`;
+            if (obj.candidates) {
+                return obj.candidates
+                    .map(c => (c?.content?.parts || []).map(p => p.text || "").join(""))
+                    .join("");
+            }
+            if (obj.choices) {
+                return obj.choices
+                    .map(c => c?.delta?.content || c?.message?.content || c?.text || "")
+                    .join("");
+            }
+            for (const key of ["text", "reply", "response", "answer", "output", "message", "content", "result"]) {
+                if (typeof obj[key] === "string") return obj[key];
+            }
+            if (obj.data) return extractText(obj.data);
+            return "";
         }
 
-        // قراءة بيانات Gemini المتدفقة بصيغة SSE
-        function extractTextFromGeminiChunk(chunk) {
-            return chunk?.candidates?.[0]?.content?.parts
-                ?.map(part => part.text || "")
-                .join("") || "";
+        function extractErrorFromObject(obj) {
+            if (!obj) return "";
+            const err = Array.isArray(obj) ? obj[0]?.error : obj.error;
+            if (!err) return "";
+            return typeof err === "string" ? err : (err.message || JSON.stringify(err));
+        }
+
+        async function readServerError(response) {
+            const raw = await response.text().catch(() => "");
+            try {
+                const data = JSON.parse(raw);
+                const msg = extractErrorFromObject(data) || data.message;
+                if (msg) return `${msg} (HTTP ${response.status})`;
+            } catch (_) {}
+            return `تعذر إكمال الطلب (HTTP ${response.status}).` + (raw ? "\n" + raw.slice(0, 200) : "");
         }
 
         async function sendMessage(courseType) {
             const input = document.getElementById("ai-input");
-
-            const sendButton = document.querySelector(
-                "#ai-chat-box button[onclick*='sendMessage']"
-            );
-
+            const sendButton = document.getElementById("ai-send-btn");
             const text = input.value.trim();
 
             if (aiSending || (!text && !attachedImageBase64)) return;
 
-            if (!AI_API_URL.startsWith("https://") ||
-                AI_API_URL.includes("YOUR-WORKER")) {
-                appendError("تحقق من رابط Cloudflare Worker في AI_API_URL.");
-                return;
-            }
-
             const currentImage = attachedImageBase64;
+            const userMessage = text || "اشرح الصورة المرفقة شرحاً علمياً واضحاً.";
 
-            appendMessage(
-                text || "اشرح هذه الصورة",
-                "user",
-                currentImage
-            );
+            appendMessage(text || "اشرح هذه الصورة", "user", currentImage);
 
             input.value = "";
             removeImage();
 
-            const loading = appendMessage(
-                "جاري الاتصال بالمساعد... ⏳",
-                "assistant"
-            );
+            const loading = appendMessage("جاري الاتصال بالمساعد... ⏳", "assistant");
 
             aiSending = true;
             input.disabled = true;
-
             if (sendButton) sendButton.disabled = true;
+
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
 
             let assistantBubble = null;
             let assistantText = "";
-            let reader = null;
+
+            function displayText(part) {
+                if (!part) return;
+                assistantText += part;
+                if (!assistantBubble) {
+                    loading.remove();
+                    assistantBubble = appendMessage("", "assistant");
+                    assistantBubble.appendChild(document.createElement("div"));
+                }
+                setBubbleText(assistantBubble, assistantText);
+            }
 
             try {
+                const payload = {
+                    course: courseType,
+                    message: userMessage,
+                    image: currentImage,
+                    imageBase64: currentImage ? currentImage.split(",")[1] : null,
+                    mimeType: currentImage ? "image/jpeg" : null,
+                    history: chatHistory.slice(-6)
+                };
+
                 const response = await fetch(AI_API_URL, {
                     method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        course: courseType,
-
-                        message: text ||
-                            "اشرح الصورة المرفقة شرحاً علمياً واضحاً.",
-
-                        image: currentImage
-                    })
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
                 });
 
                 if (!response.ok) {
                     throw new Error(await readServerError(response));
                 }
 
-                if (!response.body) {
-                    throw new Error(
-                        "المتصفح لا يدعم استقبال الإجابة المباشرة."
-                    );
-                }
+                setBubbleText(loading, "تم الاتصال! جاري كتابة الإجابة...");
 
-                loading.textContent =
-                    "تم الاتصال! جاري كتابة الإجابة...";
+                // نقرأ الرد كاملاً مع عرض تدريجي إن كان بصيغة SSE
+                let raw = "";
+                let sseBuffer = "";
+                let sawSSE = false;
 
-                reader = response.body.getReader();
-
-                const decoder = new TextDecoder("utf-8");
-
-                let buffer = "";
-
-                function displayText(textPart) {
-                    if (!textPart) return;
-
-                    assistantText += textPart;
-
-                    if (!assistantBubble) {
-                        loading.remove();
-                        assistantBubble = appendMessage("", "assistant");
-                    }
-
-                    assistantBubble.textContent = assistantText;
-
-                    const messages = document.getElementById("ai-messages");
-
-                    messages.scrollTop = messages.scrollHeight;
-                }
-
-                function processEvent(event) {
-                    const lines = event.split(/\r?\n/);
-
-                    for (const line of lines) {
+                function processSSEEvent(eventText) {
+                    for (const line of eventText.split(/\r?\n/)) {
                         if (!line.startsWith("data:")) continue;
-
+                        sawSSE = true;
                         const jsonText = line.slice(5).trim();
-
                         if (!jsonText || jsonText === "[DONE]") continue;
-
-                        let chunk;
-
                         try {
-                            chunk = JSON.parse(jsonText);
-                        } catch (error) {
-                            console.warn(
-                                "تعذر تحليل جزء من الإجابة:",
-                                error
-                            );
-                            continue;
+                            const chunk = JSON.parse(jsonText);
+                            const err = extractErrorFromObject(chunk);
+                            if (err) throw new Error(err);
+                            displayText(extractText(chunk));
+                        } catch (e) {
+                            if (e instanceof SyntaxError) console.warn("جزء غير مفهوم:", e);
+                            else throw e;
                         }
-
-                        displayText(extractTextFromGeminiChunk(chunk));
                     }
                 }
 
-                while (true) {
-                    const { value, done } = await reader.read();
+                if (response.body && response.body.getReader) {
+                    const reader = response.body.getReader();
+                    const decoder = new TextDecoder("utf-8");
 
-                    if (done) break;
+                    while (true) {
+                        const { value, done } = await reader.read();
+                        if (done) break;
+                        const piece = decoder.decode(value, { stream: true });
+                        raw += piece;
+                        sseBuffer += piece;
 
-                    buffer += decoder.decode(value, { stream: true });
-
-                    const events = buffer.split(/\r?\n\r?\n/);
-
-                    buffer = events.pop() || "";
-
-                    for (const event of events) {
-                        processEvent(event);
+                        const events = sseBuffer.split(/\r?\n\r?\n/);
+                        sseBuffer = events.pop() || "";
+                        for (const ev of events) processSSEEvent(ev);
                     }
+                    const tail = decoder.decode();
+                    raw += tail;
+                    sseBuffer += tail;
+                    if (sseBuffer.trim()) processSSEEvent(sseBuffer);
+                } else {
+                    raw = await response.text();
                 }
 
-                buffer += decoder.decode();
+                // إن لم يكن الرد SSE: قد يكون JSON عادي أو نص بسيط
+                if (!assistantText.trim() && !sawSSE) {
+                    const trimmed = raw.trim();
+                    let parsed = null;
+                    try { parsed = JSON.parse(trimmed); } catch (_) {}
 
-                if (buffer.trim()) {
-                    processEvent(buffer);
+                    if (parsed !== null) {
+                        const err = extractErrorFromObject(parsed);
+                        if (err) throw new Error(err);
+                        displayText(extractText(parsed));
+                    } else if (trimmed) {
+                        displayText(trimmed);
+                    }
                 }
 
                 if (!assistantText.trim()) {
-                    throw new Error(
-                        "وصل رد فارغ من Gemini. حاول مرة أخرى."
-                    );
+                    console.warn("الرد الخام من الخادم:", raw);
+                    throw new Error("وصل رد فارغ من المساعد. حاول مرة أخرى.");
                 }
+
+                chatHistory.push({ role: "user", text: userMessage });
+                chatHistory.push({ role: "model", text: assistantText });
 
             } catch (error) {
-                if (reader) {
-                    try {
-                        await reader.cancel();
-                    } catch (_) {}
-                }
-
                 loading.remove();
+                if (assistantBubble) assistantBubble.remove();
 
-                if (assistantBubble) {
-                    assistantBubble.remove();
-                }
-
-                appendError(
-                    error.message ||
-                    "تعذر الاتصال بالمساعد. تحقق من الإنترنت ورابط الخادم."
-                );
+                const msg = error.name === "AbortError"
+                    ? "انتهت مهلة الاتصال. حاول مرة أخرى."
+                    : (error instanceof TypeError
+                        ? "تعذر الوصول إلى الخادم. تحقق من الإنترنت أو من إعدادات CORS في الـ Worker."
+                        : (error.message || "تعذر الاتصال بالمساعد."));
+                appendError(msg);
 
             } finally {
+                clearTimeout(timer);
                 aiSending = false;
-
                 input.disabled = false;
-
                 if (sendButton) sendButton.disabled = false;
-
                 input.focus();
             }
         }
