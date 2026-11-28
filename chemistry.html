@@ -11,21 +11,29 @@
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 
     <style>
+        /* ================= المتغيرات اللونية والهوية البصرية للكيمياء ================= */
         :root {
             --bg-center: #06325c;
             --bg-mid: #031a33;
             --bg-edge: #010c1a;
+            
             --cyan-bright: #38bdf8;
             --teal-bright: #2dd4bf;
             --blue-glow: #0284c7;
             --gold-accent: #facc15;
+            
             --glass-bg: rgba(3, 26, 51, 0.75);
             --glass-border: rgba(56, 189, 248, 0.45);
             --text-main: #ffffff;
             --text-muted: #cbd5e1;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        /* ================= الإعدادات العامة ================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
             font-family: 'Cairo', sans-serif;
@@ -39,61 +47,467 @@
             flex-direction: column;
         }
 
-        .chem-background-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-        .molecule-svg { position: absolute; top: 12%; right: 8%; width: 160px; height: 160px; opacity: 0.12; animation: molFloat 11s ease-in-out infinite alternate; }
-        @keyframes molFloat { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-30px) rotate(15deg); } }
+        /* ================= طبقة الخلفية الكيميائية الحية ================= */
+        .chem-background-layer {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
 
+        .molecule-svg {
+            position: absolute;
+            top: 12%;
+            right: 8%;
+            width: 160px;
+            height: 160px;
+            opacity: 0.12;
+            animation: molFloat 11s ease-in-out infinite alternate;
+        }
+
+        @keyframes molFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        .symbol-column {
+            position: absolute;
+            bottom: -20%;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            font-family: 'Cairo', monospace;
+            font-weight: 900;
+            font-size: 1.15rem;
+            color: rgba(56, 189, 248, 0.08);
+            user-select: none;
+            animation: floatUp linear infinite;
+        }
+
+        .symbol-column:nth-child(even) {
+            color: rgba(45, 212, 191, 0.08);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-135vh); opacity: 0; }
+        }
+
+        /* ================= شريط التنبيهات الحي ================= */
         .live-ticker-wrapper {
-            position: relative; z-index: 10;
+            position: relative;
+            z-index: 10;
             background: linear-gradient(90deg, #0284c7, #38bdf8, #2dd4bf, #38bdf8);
-            background-size: 200% 200%; animation: gradientFlow 8s ease infinite; color: #010c1a; font-weight: 900; padding: 10px 0; overflow: hidden;
+            background-size: 200% 200%;
+            animation: gradientFlow 8s ease infinite;
+            color: #010c1a;
+            font-weight: 900;
+            padding: 10px 0;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
-        @keyframes gradientFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        .ticker-content { display: inline-block; white-space: nowrap; padding-right: 100%; animation: tickerMove 25s linear infinite; font-size: 0.96rem; }
-        @keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(100%); } }
 
-        .container { position: relative; z-index: 5; max-width: 1100px; width: 100%; margin: 0 auto; padding: 30px 20px 60px; flex: 1; }
-        .top-nav { width: 100%; display: flex; justify-content: flex-start; margin-bottom: 20px; }
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .ticker-content {
+            display: inline-block;
+            white-space: nowrap;
+            padding-right: 100%;
+            animation: tickerMove 25s linear infinite;
+            font-size: 0.96rem;
+        }
+
+        .live-ticker-wrapper:hover .ticker-content {
+            animation-play-state: paused;
+        }
+
+        @keyframes tickerMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* ================= الحاوية الرئيسية ================= */
+        .container {
+            position: relative;
+            z-index: 5;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+            flex: 1;
+        }
+
+        /* ================= شريط التنقل العلوي ================= */
+        .top-nav {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+        }
+
         .back-btn {
-            display: inline-flex; align-items: center; gap: 8px; background: rgba(56, 189, 248, 0.12);
-            border: 1.5px solid rgba(56, 189, 248, 0.4); color: var(--cyan-bright); padding: 7px 22px; border-radius: 50px; text-decoration: none; font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1.5px solid rgba(56, 189, 248, 0.4);
+            color: var(--cyan-bright);
+            padding: 7px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
         }
+
+        .back-btn:hover {
+            background: var(--cyan-bright);
+            color: #010c1a;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        /* ================= صندوق الترحيب ================= */
         .hero-card {
-            background: var(--glass-bg); backdrop-filter: blur(16px); border: 2px solid var(--glass-border);
-            border-radius: 28px; padding: 40px 35px; margin-bottom: 45px; display: flex; align-items: center; justify-content: space-between; gap: 35px; flex-wrap: wrap;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 40px 35px;
+            margin-bottom: 45px;
+            box-shadow: 0 0 38px rgba(56, 189, 248, 0.2), inset 0 0 22px rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            flex-wrap: wrap;
         }
-        .hero-info { flex: 1; min-width: 280px; text-align: right; }
-        .course-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(56, 189, 248, 0.16); border: 1.5px solid var(--cyan-bright); color: var(--cyan-bright); padding: 7px 20px; border-radius: 50px; font-weight: 900; margin-bottom: 16px; }
-        .hero-title { font-size: 2.4rem; font-weight: 900; line-height: 1.25; margin-bottom: 10px; background: linear-gradient(to left, #ffffff, #38bdf8, #2dd4bf); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero-subtitle { font-size: 1.15rem; font-weight: 700; color: var(--text-muted); margin-bottom: 18px; }
-        .teacher-pill { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, var(--cyan-bright), var(--teal-bright)); color: #010c1a; font-weight: 900; padding: 10px 26px; border-radius: 14px; margin-bottom: 22px; }
-        .inspirational-quote { font-family: 'Amiri', serif; font-size: 1.4rem; line-height: 1.85; border-right: 4px solid var(--cyan-bright); background: rgba(56, 189, 248, 0.08); padding: 14px 20px; border-radius: 0 14px 14px 0; }
 
-        .avatar-wrapper { position: relative; width: 225px; height: 225px; display: flex; align-items: center; justify-content: center; margin: 0 auto; flex-shrink: 0; }
-        .avatar-glow-ring { position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(from 0deg, var(--cyan-bright), var(--teal-bright), var(--blue-glow), var(--gold-accent), var(--cyan-bright)); animation: glowSpin 5s linear infinite; filter: blur(2px); }
-        @keyframes glowSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .avatar-inner { position: relative; width: 211px; height: 211px; border-radius: 50%; background: var(--bg-edge); border: 4px solid var(--bg-mid); overflow: hidden; display: flex; align-items: center; justify-content: center; z-index: 2; }
-        .avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+        .hero-info {
+            flex: 1;
+            min-width: 280px;
+            text-align: right;
+        }
 
-        .section-header { text-align: center; margin-bottom: 35px; }
-        .section-header h2 { font-size: 1.85rem; font-weight: 900; color: var(--cyan-bright); position: relative; padding-bottom: 12px; display: inline-block; }
-        
-        .semesters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; max-width: 900px; margin: 0 auto; }
-        .card { background: var(--glass-bg); backdrop-filter: blur(14px); border: 2px solid rgba(56, 189, 248, 0.35); border-radius: 26px; padding: 38px 28px; text-decoration: none; color: var(--text-main); display: flex; flex-direction: column; align-items: center; text-align: center; transition: 0.35s; }
-        .card:hover { transform: translateY(-10px); border-color: var(--cyan-bright); box-shadow: 0 18px 40px rgba(0,0,0,0.5); }
-        .card-icon { width: 82px; height: 82px; border-radius: 22px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(45, 212, 191, 0.2)); border: 1.5px solid rgba(56, 189, 248, 0.45); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin-bottom: 22px; }
-        .card-title { font-size: 1.55rem; font-weight: 900; margin-bottom: 12px; }
-        .card-desc { font-size: 0.98rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 26px; }
-        .card-btn { margin-top: auto; padding: 11px 30px; border-radius: 14px; font-weight: 900; background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(45, 212, 191, 0.2)); color: var(--cyan-bright); border: 1.5px solid rgba(56, 189, 248, 0.5); }
-        .card.locked { background: rgba(1, 12, 26, 0.78); border: 2px dashed rgba(148, 163, 184, 0.35); cursor: not-allowed; opacity: 0.78; }
-        .locked-badge { margin-top: auto; padding: 9px 24px; border-radius: 50px; border: 2px dotted var(--cyan-bright); background: rgba(56, 189, 248, 0.12); color: var(--cyan-bright); font-weight: 700; }
-        footer { text-align: center; padding: 25px; border-top: 1px solid rgba(56, 189, 248, 0.15); color: var(--text-muted); margin-top: auto; }
-        footer span { color: var(--cyan-bright); font-weight: 700; }
+        .course-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.16);
+            border: 1.5px solid var(--cyan-bright);
+            color: var(--cyan-bright);
+            padding: 7px 20px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 0.98rem;
+            margin-bottom: 16px;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+        }
+
+        .hero-title {
+            font-size: 2.4rem;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 10px;
+            background: linear-gradient(to left, #ffffff, #38bdf8, #2dd4bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .teacher-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--cyan-bright), var(--teal-bright));
+            color: #010c1a;
+            font-weight: 900;
+            font-size: 1.15rem;
+            padding: 10px 26px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 22px rgba(56, 189, 248, 0.4);
+        }
+
+        .inspirational-quote {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            line-height: 1.85;
+            color: #f8fafc;
+            border-right: 4px solid var(--cyan-bright);
+            background: rgba(56, 189, 248, 0.08);
+            padding: 14px 20px;
+            border-radius: 0 14px 14px 0;
+        }
+
+        /* ================= دائرة الصورة ================= */
+        .avatar-wrapper {
+            position: relative;
+            width: 225px;
+            height: 225px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            flex-shrink: 0;
+        }
+
+        .avatar-glow-ring {
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                var(--cyan-bright),
+                var(--teal-bright),
+                var(--blue-glow),
+                var(--gold-accent),
+                var(--cyan-bright)
+            );
+            animation: glowSpin 5s linear infinite;
+            filter: blur(2px);
+            box-shadow: 0 0 34px rgba(56, 189, 248, 0.45);
+        }
+
+        @keyframes glowSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .avatar-inner {
+            position: relative;
+            width: 211px;
+            height: 211px;
+            border-radius: 50%;
+            background: var(--bg-edge);
+            border: 4px solid var(--bg-mid);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        /* ================= عنوان القسم ================= */
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-header h2 {
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: var(--cyan-bright);
+            display: inline-block;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, transparent, var(--cyan-bright), var(--teal-bright), transparent);
+        }
+
+        /* ================= شبكة البطاقات ================= */
+        .semesters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            border: 2px solid rgba(56, 189, 248, 0.35);
+            border-radius: 26px;
+            padding: 38px 28px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                        box-shadow 0.35s ease, 
+                        border-color 0.35s ease;
+            overflow: hidden;
+        }
+
+        .card:not(.locked):hover {
+            transform: translateY(-10px);
+            border-color: var(--cyan-bright);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 30px rgba(56, 189, 248, 0.4);
+        }
+
+        .card-icon {
+            width: 82px;
+            height: 82px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(45, 212, 191, 0.2));
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 22px;
+            transition: transform 0.35s ease, background 0.35s ease;
+        }
+
+        .card:not(.locked):hover .card-icon {
+            transform: scale(1.1) rotate(-4deg);
+            background: linear-gradient(135deg, var(--cyan-bright), var(--teal-bright));
+            color: #010c1a;
+        }
+
+        .card-title {
+            font-size: 1.55rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .card-desc {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 26px;
+        }
+
+        .card-btn {
+            margin-top: auto;
+            padding: 11px 30px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(45, 212, 191, 0.2));
+            color: var(--cyan-bright);
+            border: 1.5px solid rgba(56, 189, 248, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .card:not(.locked):hover .card-btn {
+            background: linear-gradient(135deg, var(--cyan-bright), var(--teal-bright));
+            color: #010c1a;
+            border-color: var(--cyan-bright);
+            box-shadow: 0 5px 18px rgba(56, 189, 248, 0.4);
+        }
+
+        .card.locked {
+            background: rgba(1, 12, 26, 0.78);
+            border: 2px dashed rgba(148, 163, 184, 0.35);
+            cursor: not-allowed;
+            pointer-events: none;
+            opacity: 0.78;
+        }
+
+        .card.locked .card-icon {
+            background: rgba(148, 163, 184, 0.1);
+            border-color: rgba(148, 163, 184, 0.25);
+            filter: grayscale(1);
+        }
+
+        .card.locked .card-title {
+            color: #94a3b8;
+        }
+
+        .locked-badge {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 24px;
+            border-radius: 50px;
+            border: 2px dotted var(--cyan-bright);
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--cyan-bright);
+            font-weight: 700;
+            font-size: 0.98rem;
+        }
+
+        footer {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 25px 15px;
+            border-top: 1px solid rgba(56, 189, 248, 0.15);
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-top: auto;
+        }
+
+        footer span {
+            color: var(--cyan-bright);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .hero-card {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 32px 22px;
+            }
+            .hero-info {
+                text-align: center;
+            }
+            .hero-title {
+                font-size: 1.95rem;
+            }
+            .inspirational-quote {
+                border-right: none;
+                border-top: 3px solid var(--cyan-bright);
+                border-radius: 14px;
+                font-size: 1.28rem;
+            }
+            .avatar-wrapper {
+                width: 185px;
+                height: 185px;
+            }
+            .avatar-inner {
+                width: 172px;
+                height: 172px;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div class="chem-background-layer" id="symbolsLayer"></div>
+    <div class="chem-background-layer" id="symbolsLayer" aria-hidden="true">
+        <svg class="molecule-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="70,15 118,42 118,98 70,125 22,98 22,42" stroke="#38bdf8" stroke-width="2.5"/>
+            <polygon points="70,30 104,50 104,90 70,110 36,90 36,50" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="70" cy="15" r="5" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="118" cy="42" r="5" stroke="#2dd4bf" stroke-width="2"/>
+        </svg>
+    </div>
 
     <div class="live-ticker-wrapper">
         <div class="ticker-content">
@@ -108,21 +522,31 @@
 
         <section class="hero-card">
             <div class="hero-info">
-                <div class="course-badge"><span>⚗️</span><span>دورة الإبداع في الكيمياء</span></div>
+                <div class="course-badge">
+                    <span>⚗️</span>
+                    <span>دورة الإبداع في الكيمياء</span>
+                </div>
                 <h1 class="hero-title">الحقيبة التعليمية التفاعلية الشاملة</h1>
                 <p class="hero-subtitle">المرجع المتكامل للدروس، الدوسيات، وأوراق العمل الوزارية</p>
-                <div class="teacher-pill"><span>👨‍🏫</span><span>الأستاذ عبدالرحمن أبو ريش</span></div>
-                <blockquote class="inspirational-quote">«في كل تفاعلٍ كيميائي سرٌّ من الإتقان، ومع كل خطوةٍ في العلم تقترب خطوةً من صناعة مستقبلك.»</blockquote>
+                <div class="teacher-pill">
+                    <span>👨‍🏫</span>
+                    <span>الأستاذ عبدالرحمن أبو ريش</span>
+                </div>
+                <blockquote class="inspirational-quote">
+                    «في كل تفاعلٍ كيميائي سرٌّ من الإتقان، ومع كل خطوةٍ في العلم تقترب خطوةً من صناعة مستقبلك.»
+                </blockquote>
             </div>
             <div class="avatar-wrapper">
                 <div class="avatar-glow-ring"></div>
                 <div class="avatar-inner">
-                    <img src="teacher-chem.jpg" alt="الأستاذ عبدالرحمن أبو ريش" onerror="this.style.display='none'; this.parentElement.innerHTML='⚗️<br>أ. عبدالرحمن أبو ريش';">
+                    <img src="teacher-chem.jpg" alt="الأستاذ عبدالرحمن أبو ريش" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'text-align:center;color:#38bdf8;font-weight:700;padding:15px;\'>⚗️<br>أ. عبدالرحمن أبو ريش</div>';">
                 </div>
             </div>
         </section>
 
-        <div class="section-header"><h2>اختر الفصل الدراسي</h2></div>
+        <div class="section-header">
+            <h2>اختر الفصل الدراسي</h2>
+        </div>
 
         <section class="semesters-grid">
             <a href="chem-term1.html" class="card">
@@ -131,7 +555,7 @@
                 <p class="card-desc">يشمل الوحدات الدراسية، الدروس المشروحة، الدوسيات الشاملة، وأوراق العمل التفصيلية.</p>
                 <span class="card-btn">دخول الفصل الأول ←</span>
             </a>
-            <div class="card locked">
+            <div class="card locked" aria-disabled="true">
                 <div class="card-icon">⚛️</div>
                 <h3 class="card-title">الفصل الدراسي الثاني</h3>
                 <p class="card-desc">سيتم تفعيل محتوى الفصل الدراسي الثاني فور البدء به وتجهيز دوسياته وملفاته.</p>
@@ -140,41 +564,64 @@
         </section>
     </main>
 
-    <footer>جميع الحقوق محفوظة &copy; 2026 • حقيبة <span>الإبداع للكيمياء</span> | إعداد <span>الأستاذ عبدالرحمن أبو ريش</span></footer>
+    <footer>
+        جميع الحقوق محفوظة &copy; 2026 • حقيبة <span>الإبداع للكيمياء</span> | إعداد <span>الأستاذ عبدالرحمن أبو ريش</span>
+    </footer>
 
-    <!-- شات أتوم AI -->
+    <!-- زر ونافذة أتوم AI للكيمياء العائمة -->
     <div id="ai-chat-widget" style="position: fixed; bottom: 25px; left: 25px; z-index: 9999; font-family: 'Cairo', sans-serif;">
-        <button id="ai-toggle-btn" onclick="toggleChat()" style="background: linear-gradient(135deg, #0284c7, #38bdf8); color: #010c1a; border: none; width: 60px; height: 60px; border-radius: 50%; cursor: pointer; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4); display: flex; align-items: center; justify-content: center; font-size: 26px;">
+        <button id="ai-toggle-btn" onclick="toggleChat()" style="background: linear-gradient(135deg, #0284c7, #38bdf8); color: #010c1a; border: none; width: 60px; height: 60px; border-radius: 50%; cursor: pointer; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4); display: flex; align-items: center; justify-content: center; font-size: 26px; transition: transform 0.3s ease;">
             ⚗️
         </button>
 
         <div id="ai-chat-box" style="display: none; position: absolute; bottom: 75px; left: 0; width: 350px; height: 480px; background: rgba(3, 26, 51, 0.95); backdrop-filter: blur(16px); border: 2px solid rgba(56, 189, 248, 0.45); border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); flex-direction: column; overflow: hidden;">
             <div style="background: rgba(2, 132, 199, 0.3); padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(56, 189, 248, 0.3);">
-                <span style="color: #fff; font-weight: 900;">⚗️ أتوم AI - مساعد الكيمياء</span>
+                <span style="color: #fff; font-weight: 900; font-size: 1rem;">⚗️ أتوم AI - مساعد الكيمياء</span>
                 <button onclick="toggleChat()" style="background: none; border: none; color: #38bdf8; font-size: 1.2rem; cursor: pointer;">✕</button>
             </div>
-            
-            <div id="ai-messages" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; color: #fff;">
+            <div id="ai-messages" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: #fff;">
                 <div style="background: rgba(56, 189, 248, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(56, 189, 248, 0.3);">
-                    أهلاً بك! أنا أتوم AI، مساعدك الذكي في مادة الكيمياء. كيف أساعدك اليوم؟
+                    أهلاً بك! أنا أتوم AI، مساعدك الذكي في مادة الكيمياء والمعتمد على كتاب المادة. كيف أساعدك اليوم؟
                 </div>
             </div>
-            
             <div style="padding: 12px; background: rgba(1, 12, 26, 0.85); border-top: 1px solid rgba(56, 189, 248, 0.3); display: flex; gap: 8px;">
-                <input type="text" id="ai-input" placeholder="اكتب سؤالك في الكيمياء..." onkeypress="handleKeyPress(event)" style="flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(56, 189, 248, 0.3); padding: 10px 14px; border-radius: 10px; color: #fff; outline: none;">
+                <input type="text" id="ai-input" placeholder="اكتب سؤالك في الكيمياء..." onkeypress="handleKeyPress(event)" style="flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(56, 189, 248, 0.3); padding: 10px 14px; border-radius: 10px; color: #fff; outline: none; font-family: 'Cairo', sans-serif;">
                 <button onclick="sendMessage('chemistry')" style="background: #38bdf8; color: #010c1a; border: none; padding: 0 16px; border-radius: 10px; font-weight: 900; cursor: pointer;">إرسال</button>
             </div>
         </div>
     </div>
 
     <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const layer = document.getElementById("symbolsLayer");
+            const chemSymbols = ["H₂O", "NaCl", "CO₂", "pH", "H⁺", "OH⁻", "HCl", "NaOH", "CH₄", "O₂", "N₂", "⚗️", "⚛️", "C", "H", "O"];
+            const columnCount = 14;
+
+            for (let i = 0; i < columnCount; i++) {
+                const col = document.createElement("div");
+                col.className = "symbol-column";
+                col.style.left = `${(i * (100 / columnCount)) + 2}%`;
+                
+                const duration = 18 + Math.random() * 14;
+                const delay = -(Math.random() * 20);
+                col.style.animationDuration = `${duration}s`;
+                col.style.animationDelay = `${delay}s`;
+
+                for (let j = 0; j < 8; j++) {
+                    const span = document.createElement("span");
+                    span.textContent = chemSymbols[Math.floor(Math.random() * chemSymbols.length)];
+                    col.appendChild(span);
+                }
+
+                layer.appendChild(col);
+            }
+        });
+
         function toggleChat() {
             const box = document.getElementById('ai-chat-box');
             box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
         }
-
         function handleKeyPress(e) { if (e.key === 'Enter') sendMessage('chemistry'); }
-
         async function sendMessage(courseType) {
             const input = document.getElementById('ai-input');
             const messages = document.getElementById('ai-messages');
@@ -186,26 +633,19 @@
             messages.scrollTop = messages.scrollHeight;
 
             const loadingId = 'loading-' + Date.now();
-            messages.innerHTML += `<div id="${loadingId}" style="background: rgba(56, 189, 248, 0.1); padding: 10px 14px; border-radius: 12px; max-width: 85%; color: #cbd5e1;">جاري التفكير والإجابة... ⏳</div>`;
+            messages.innerHTML += `<div id="${loadingId}" style="background: rgba(56, 189, 248, 0.1); padding: 10px 14px; border-radius: 12px; max-width: 85%; color: #cbd5e1;">جاري البحث في كتاب الكيمياء... ⏳</div>`;
             messages.scrollTop = messages.scrollHeight;
 
             try {
-                // الاتصال المباشر بـ Google Gemini
-                const apiKey = "ضع_مفتاح_Gemini_هنا"; // <--- الصق مفتاحك هنا بين الإشارات
-                const systemPrompt = "أنت 'Atom AI'، أستاذ وخبير مادة الكيمياء للثانوية العامة (جيل 2009). قدم إجابات دقيقة ومعادلات صحيحة تفصيلية.";
-
-                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+                const res = await fetch('/.netlify/functions/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: systemPrompt + "\n\nسؤال الطالب: " + text }] }] })
+                    body: JSON.stringify({ message: text, course: courseType })
                 });
-
                 const data = await res.json();
                 document.getElementById(loadingId).remove();
-                
-                if (data.candidates && data.candidates[0].content) {
-                    const reply = data.candidates[0].content.parts[0].text;
-                    messages.innerHTML += `<div style="background: rgba(56, 189, 248, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(56, 189, 248, 0.3);">${reply}</div>`;
+                if (data.reply) {
+                    messages.innerHTML += `<div style="background: rgba(56, 189, 248, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(56, 189, 248, 0.3);">${data.reply}</div>`;
                 } else {
                     messages.innerHTML += `<div style="background: rgba(239, 68, 68, 0.2); padding: 10px 14px; border-radius: 12px; max-width: 85%;">عذراً، حدث خطأ.</div>`;
                 }
