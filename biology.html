@@ -654,8 +654,13 @@
         </div>
     </div>
 
-    <!-- سكربت الحركات الخلفية والتشغيل -->
+    <!-- سكربت الحركات الخلفية وتشغيل AI لجين -->
     <script>
+
+        const AI_API_URL = "https://allujain-ai.daabes-hussain.workers.dev/api/chat";
+        let attachedImageBase64 = null;
+        let aiSending = false;
+
         document.addEventListener("DOMContentLoaded", () => {
             const layer = document.getElementById("symbolsLayer");
             const bioSymbols = ["A", "T", "C", "G", "U", "DNA", "RNA", "ATP", "O₂", "CO₂", "H₂O", "pH", "NADH", "R", "M", "X", "Q"];
@@ -665,7 +670,6 @@
                 const col = document.createElement("div");
                 col.className = "symbol-column";
                 col.style.left = `${(i * (100 / columnCount)) + 2}%`;
-                
                 const duration = 18 + Math.random() * 14;
                 const delay = -(Math.random() * 20);
                 col.style.animationDuration = `${duration}s`;
@@ -676,103 +680,140 @@
                     span.textContent = bioSymbols[Math.floor(Math.random() * bioSymbols.length)];
                     col.appendChild(span);
                 }
-
                 layer.appendChild(col);
             }
         });
 
-        let attachedImageBase64 = null;
-
         function toggleChat() {
-            const box = document.getElementById('ai-chat-box');
-            box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+            const box = document.getElementById("ai-chat-box");
+            box.style.display = box.style.display === "flex" ? "none" : "flex";
         }
 
-        function handleKeyPress(e) { 
-            if (e.key === 'Enter') sendMessage('biology'); 
+        function handleKeyPress(e) {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage("biology");
+            }
+        }
+
+        function appendMessage(content, type = "assistant", imageData = null) {
+            const messages = document.getElementById("ai-messages");
+            const bubble = document.createElement("div");
+            bubble.style.cssText = type === "user"
+                ? "background:rgba(250,204,21,.3);padding:10px 14px;border-radius:12px;max-width:85%;align-self:flex-end;white-space:pre-wrap;overflow-wrap:anywhere;"
+                : "background:rgba(250,204,21,.15);padding:10px 14px;border-radius:12px;max-width:90%;border:1px solid rgba(250,204,21,.3);white-space:pre-wrap;overflow-wrap:anywhere;";
+            if (content) {
+                const textNode = document.createElement("div");
+                textNode.textContent = content;
+                bubble.appendChild(textNode);
+            }
+            if (imageData) {
+                const img = document.createElement("img");
+                img.src = imageData;
+                img.alt = "الصورة المرفقة";
+                img.style.cssText = "max-width:100%;max-height:180px;object-fit:contain;border-radius:8px;margin-top:6px;";
+                bubble.appendChild(img);
+            }
+            messages.appendChild(bubble);
+            messages.scrollTop = messages.scrollHeight;
+            return bubble;
+        }
+
+        function appendError(message) {
+            const messages = document.getElementById("ai-messages");
+            const bubble = document.createElement("div");
+            bubble.style.cssText = "background:rgba(239,68,68,.2);padding:10px 14px;border-radius:12px;max-width:90%;color:#fecaca;white-space:pre-wrap;";
+            bubble.textContent = message;
+            messages.appendChild(bubble);
+            messages.scrollTop = messages.scrollHeight;
         }
 
         function handleImageUpload(event) {
-            const file = event.target.files[0];
+            const file = event.target.files && event.target.files[0];
             if (!file) return;
+            if (!file.type.startsWith("image/")) {
+                appendError("الرجاء اختيار ملف صورة صالح.");
+                event.target.value = "";
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                appendError("حجم الصورة كبير. الحد الأقصى 5 ميغابايت.");
+                event.target.value = "";
+                return;
+            }
             const reader = new FileReader();
             reader.onload = function(e) {
                 attachedImageBase64 = e.target.result;
-                document.getElementById('img-preview').src = attachedImageBase64;
-                document.getElementById('image-preview-container').style.display = 'flex';
+                document.getElementById("img-preview").src = attachedImageBase64;
+                document.getElementById("image-preview-container").style.display = "flex";
             };
+            reader.onerror = function() { appendError("تعذر قراءة الصورة. حاول اختيارها مرة أخرى."); };
             reader.readAsDataURL(file);
         }
 
         function removeImage() {
             attachedImageBase64 = null;
-            document.getElementById('image-preview-container').style.display = 'none';
-            document.getElementById('ai-file-input').value = '';
-            document.getElementById('ai-camera-input').value = '';
+            const preview = document.getElementById("image-preview-container");
+            if (preview) preview.style.display = "none";
+            const img = document.getElementById("img-preview");
+            if (img) img.removeAttribute("src");
+            const fileInput = document.getElementById("ai-file-input");
+            const cameraInput = document.getElementById("ai-camera-input");
+            if (fileInput) fileInput.value = "";
+            if (cameraInput) cameraInput.value = "";
         }
 
         async function sendMessage(courseType) {
-            const input = document.getElementById('ai-input');
-            const messages = document.getElementById('ai-messages');
+            const input = document.getElementById("ai-input");
+            const sendButton = document.querySelector("#ai-chat-box button[onclick*='sendMessage']");
             const text = input.value.trim();
-            if (!text && !attachedImageBase64) return;
+            if (aiSending || (!text && !attachedImageBase64)) return;
 
-            let htmlContent = text ? `<div>${text}</div>` : '';
-            if (attachedImageBase64) {
-                htmlContent += `<img src="${attachedImageBase64}" style="max-width: 100%; border-radius: 8px; margin-top: 5px;">`;
+            if (!AI_API_URL.startsWith("https://") || AI_API_URL.includes("YOUR-WORKER")) {
+                appendError("بقي إعداد رابط الخادم: ضع رابط Cloudflare Worker مكان YOUR-WORKER في AI_API_URL.");
+                return;
             }
 
-            messages.innerHTML += `<div style="background: rgba(250, 204, 21, 0.3); padding: 10px 14px; border-radius: 12px; max-width: 85%; align-self: flex-end;">${htmlContent}</div>`;
-            
             const currentImage = attachedImageBase64;
-            input.value = '';
+            appendMessage(text || "اشرح هذه الصورة", "user", currentImage);
+            input.value = "";
             removeImage();
-            messages.scrollTop = messages.scrollHeight;
 
-            const loadingId = 'loading-' + Date.now();
-            messages.innerHTML += `<div id="${loadingId}" style="background: rgba(250, 204, 21, 0.1); padding: 10px 14px; border-radius: 12px; max-width: 85%; color: #cbd5e1;">جاري البحث في كتاب الأحياء... ⏳</div>`;
-            messages.scrollTop = messages.scrollHeight;
+            const loading = appendMessage("جاري تجهيز الإجابة... ⏳", "assistant");
+            aiSending = true;
+            input.disabled = true;
+            if (sendButton) sendButton.disabled = true;
 
             try {
-                const apiKey = "AQ.Ab8RN6J_ul_rZbqYQg7Xd5gMb0-rivWpOZ0sCkU26GWn7Et36Q";
-                const systemPrompt = "أنت 'AI لجين'، أستاذ وخبير مادة الأحياء للثانوية العامة الأردنية (جيل 2009). قدم إجابات علمية دقيقة ومبسطة ومعتمدة على كتاب المادة.";
-
-                let partsList = [{ text: systemPrompt + "\n\nسؤال الطالب: " + (text || "اشرح هذه الصورة") }];
-                if (currentImage) {
-                    const matches = currentImage.match(/^data:(.+);base64,(.+)$/);
-                    if (matches) {
-                        partsList.push({
-                            inline_data: {
-                                mime_type: matches[1],
-                                data: matches[2]
-                            }
-                        });
-                    }
-                }
-
-                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ role: 'user', parts: partsList }] })
+                const response = await fetch(AI_API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        course: courseType,
+                        message: text || "اشرح الصورة المرفقة شرحاً علمياً واضحاً.",
+                        image: currentImage
+                    })
                 });
 
-                const data = await res.json();
-                document.getElementById(loadingId).remove();
-                
-                if (data.candidates && data.candidates[0].content && data.candidates[0].content.parts) {
-                    const reply = data.candidates[0].content.parts[0].text;
-                    messages.innerHTML += `<div style="background: rgba(250, 204, 21, 0.15); padding: 10px 14px; border-radius: 12px; max-width: 85%; border: 1px solid rgba(250, 204, 21, 0.3);">${reply}</div>`;
-                } else if (data.error) {
-                    messages.innerHTML += `<div style="background: rgba(239, 68, 68, 0.2); padding: 10px 14px; border-radius: 12px; max-width: 85%;">خطأ: ${data.error.message}</div>`;
-                } else {
-                    messages.innerHTML += `<div style="background: rgba(239, 68, 68, 0.2); padding: 10px 14px; border-radius: 12px; max-width: 85%;">عذراً، لم أتمكن من جلب الرد.</div>`;
+                const data = await response.json().catch(() => ({}));
+                loading.remove();
+
+                if (!response.ok) {
+                    throw new Error(data.error || `تعذر إكمال الطلب (HTTP ${response.status}).`);
                 }
-            } catch (err) {
-                document.getElementById(loadingId).remove();
-                messages.innerHTML += `<div style="background: rgba(239, 68, 68, 0.2); padding: 10px 14px; border-radius: 12px; max-width: 85%;">تعذر الاتصال بالخادم.</div>`;
+                if (!data.reply) throw new Error("وصل رد غير مكتمل من الخادم.");
+                appendMessage(data.reply, "assistant");
+            } catch (error) {
+                loading.remove();
+                appendError(error.message || "تعذر الاتصال بالمساعد. تحقق من الإنترنت ورابط الخادم.");
+            } finally {
+                aiSending = false;
+                input.disabled = false;
+                if (sendButton) sendButton.disabled = false;
+                input.focus();
             }
-            messages.scrollTop = messages.scrollHeight;
         }
+
     </script>
 </body>
 </html>
