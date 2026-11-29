@@ -674,8 +674,9 @@
 
     <script>
         const AI_API_URL = "https://allujain-ai.daabes-hussain.workers.dev/api/chat";
-        const AI_TIMEOUT_MS = 90000;
-        const AI_MAX_RETRIES = 3;
+        const AI_TIMEOUT_MS = 55000;      // أقصى انتظار لبدء الرد
+        const AI_STREAM_IDLE_MS = 30000;  // أقصى صمت أثناء كتابة الرد
+        const AI_MAX_RETRIES = 2;
         const RETRYABLE_STATUS = [429, 500, 502, 503, 504];
 
         let attachedImageBase64 = null;
@@ -1000,7 +1001,14 @@
             if (sendButton) sendButton.disabled = true;
 
             const controller = new AbortController();
-            const timer = setTimeout(function() { controller.abort(); }, AI_TIMEOUT_MS);
+            let timer = null;
+
+            function armTimer(ms) {
+                clearTimeout(timer);
+                timer = setTimeout(function() { controller.abort(); }, ms);
+            }
+
+            armTimer(AI_TIMEOUT_MS);
 
             let assistantBubble = null;
             let assistantText = "";
@@ -1030,12 +1038,16 @@
 
                     mimeType: currentImage ? "image/jpeg" : null,
 
-                    history: chatHistory.slice(-6)
+                    history: chatHistory.slice(-6),
+
+                    maxOutputTokens: 4096
                 };
 
                 let response = null;
 
                 for (let attempt = 1; attempt <= AI_MAX_RETRIES; attempt++) {
+                    armTimer(AI_TIMEOUT_MS);
+
                     response = await fetch(AI_API_URL, {
                         method: "POST",
 
@@ -1071,11 +1083,25 @@
                     await new Promise(function(r) { setTimeout(r, attempt * 2500); });
                 }
 
+                armTimer(AI_STREAM_IDLE_MS);
+
                 setBubbleText(loading, "تم الاتصال! جاري كتابة الإجابة...");
 
                 let raw = "";
                 let sseBuffer = "";
                 let sawSSE = false;
+                let finishReason = "";
+
+                function trackFinish(obj) {
+                    const items = Array.isArray(obj) ? obj : [obj];
+
+                    for (const it of items) {
+                        const fr = it && it.candidates && it.candidates[0] &&
+                            it.candidates[0].finishReason;
+
+                        if (fr) finishReason = fr;
+                    }
+                }
 
                 // معالجة حدث SSE واحد
                 function processSSEEvent(eventText) {
@@ -1103,6 +1129,8 @@
 
                         if (err) throw new Error(err);
 
+                        trackFinish(chunk);
+
                         displayText(extractText(chunk));
                     }
                 }
@@ -1116,6 +1144,8 @@
                         const { value, done } = await reader.read();
 
                         if (done) break;
+
+                        armTimer(AI_STREAM_IDLE_MS);
 
                         const piece = decoder.decode(value, { stream: true });
 
@@ -1158,6 +1188,8 @@
 
                         if (err) throw new Error(err);
 
+                        trackFinish(parsed);
+
                         displayText(extractText(parsed));
                     } else if (trimmed) {
                         displayText(trimmed);
@@ -1174,6 +1206,14 @@
 
                 chatHistory.push({ role: "user", text: userMessage });
                 chatHistory.push({ role: "model", text: assistantText });
+
+                if (finishReason && finishReason !== "STOP") {
+                    console.warn("انتهى الرد بسبب:", finishReason);
+
+                    displayText(
+                        "\n\n⚠️ انقطع الرد قبل أن يكتمل. اكتب «كمّل» لإكمال الإجابة."
+                    );
+                }
 
             } catch (error) {
                 loading.remove();
