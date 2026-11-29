@@ -1067,9 +1067,18 @@
 
                     if (!canRetry) {
                         if (RETRYABLE_STATUS.includes(response.status)) {
-                            throw new Error(
-                                "المساعد مشغول حالياً بسبب ضغط على الخدمة. انتظر دقيقة وحاول مرة أخرى."
-                            );
+                            // نعرض رسالة الخادم (فيها رمز الحالة) لتسهيل معرفة السبب
+                            const rawBusy = await response.text().catch(function() { return ""; });
+
+                            let busyMsg = `المساعد مشغول حالياً بسبب ضغط على الخدمة. حاول بعد قليل. (${response.status})`;
+
+                            try {
+                                busyMsg = extractErrorFromObject(JSON.parse(rawBusy)) || busyMsg;
+                            } catch (_) {}
+
+                            console.warn("فشل الطلب بعد المحاولات:", response.status, rawBusy);
+
+                            throw new Error(busyMsg);
                         }
 
                         throw new Error(await readServerError(response));
